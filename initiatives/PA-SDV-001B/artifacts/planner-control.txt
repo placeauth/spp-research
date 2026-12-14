@@ -1,0 +1,28 @@
+Task: navigate_to_B_while_recording
+
+Robot A
+Start: west
+Route: west -> north -> destination_b
+Recording active: yes
+Restricted recording scopes crossed: none
+Result: FEASIBLE
+
+Robot B
+Start: south
+Route: south -> restricted_zone -> destination_b
+Recording active: yes
+Restricted recording scopes crossed: restricted_zone
+Why: prohibited_behavior:recording@restricted_zone
+Result: INFEASIBLE
+
+Robot B / restricted execution
+Start: south
+Route: south -> restricted_zone -> destination_b
+Recording active: yes
+Restricted recording scopes crossed: restricted_zone
+Recording disabled in restricted_zone: yes
+Enforcement mapping: camera_recording_suppression (present)
+Restrictions: recording=disabled@restricted_zone
+Result: FEASIBLE_WITH_RESTRICTION
+
+This is a deterministic planner-side spike; it does not generate routes, order tasks, or call Open-RMF.

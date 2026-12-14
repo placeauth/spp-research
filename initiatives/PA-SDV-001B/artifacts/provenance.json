@@ -1,0 +1,47 @@
+{
+  "clock_epoch": "2026-12-14T00:00:00Z",
+  "deterministic_seed_format": "case:trial:repeat; UUID SHA-256 of seed, domain, ordinal",
+  "environment": {
+    "architecture": "x86_64",
+    "implementation": "CPython",
+    "os": "Linux",
+    "packages": {
+      "PyYAML": "6.0.3",
+      "attrs": "26.1.0",
+      "cryptography": "50.0.0",
+      "jsonschema": "4.26.0",
+      "jsonschema-specifications": "2025.9.1",
+      "referencing": "0.37.0",
+      "rpds-py": "2026.6.3"
+    },
+    "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+    "release": "6.18.64"
+  },
+  "implementation_sha256": {
+    "authorization.py": "dc34295ebf4563b482eb45bf0d1060e73706f10f7532d13cf6a2f16cc4271715",
+    "run.py": "97357a4f051413d9c23eb06a8211f0d17900c5ec1e496c24427586a8932204fc",
+    "simulation.py": "bfcc1d151c3b9976e60cd2b3c2ab53aebd36572c46d7ea6dc847faeb5cac4cf6",
+    "test_validation.py": "e563af2dc12ca0713a01ea394d64b741e13558f82b82ef367efba3ff8316842e"
+  },
+  "preregistered_sha256": {
+    "expected.v0.2.json": "67232bb2b07e697f1c6268a3137bd791060a77eccf265e6eecb9ca24d61914de",
+    "fixtures.v0.2.json": "e4d42a3c291a4afb1d58dea11b6174fbc7f053acbecacf0ab3781f14fa68450f",
+    "pre-execution-review.md": "24c92f3f0b18e8108d5d1c4473f3e770a2fc69a1a2e3122dcd4853d61bcaa28f"
+  },
+  "repeats": 3,
+  "revisions": {
+    "core": "b0908af62d842ae7155356553e371573c1e89197",
+    "p0": "7b6992865a35c976fe0a696d21ba96a0b870eb26",
+    "planner": "6ebae8ff9f8e305ad5cb299effae29da29050d3a",
+    "research": "84d17e81dd718c60da5b053b4bbc9c40a2e735f3",
+    "rfc": "72a71beed7bc2cdce71785c597c97988cadf22e3",
+    "toolkit": "7003a19e67d3e8398382ee6f2c6e570aa1124fa5"
+  },
+  "schema": "pa-sdv-provenance/0.2",
+  "upstream_git_trees": {
+    "core": "76c5c8abd18acc16c4671692823a3b1b7f71cae7",
+    "p0": "e5fffe9bb3a250f761e6aa82c6caff9a245b7eec",
+    "planner": "124b0167ca3151ac35d5f97c970b3136a8056f95",
+    "toolkit": "c71bed2e78b69fe10223b9cf5c74529ec3b9609a"
+  }
+}

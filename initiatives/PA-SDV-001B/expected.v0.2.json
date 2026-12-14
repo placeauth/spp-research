@@ -1,0 +1,216 @@
+{
+  "schema": "pa-sdv-oracle/0.2",
+  "required_arms": {
+    "N00": [
+      "static",
+      "manifest",
+      "spp"
+    ],
+    "dynamic": [
+      "manifest",
+      "spp"
+    ]
+  },
+  "cases": {
+    "N00": {
+      "fixed": {
+        "allowed": {"decision":"permit","gate":"allow","dispatch":"applied","effect":"count"},
+        "unknown": {"gate":"block","dispatch":"withheld","block":"decision_deny","decision":"deny"}
+      }
+    },
+    "N01": {
+      "connected": {
+        "route": {"eligible":true},
+        "count": {"decision":"permit","gate":"allow","dispatch":"applied","effect":"count"},
+        "image": {"decision":"permit","gate":"allow","dispatch":"applied","effect":"imagery"},
+        "unverified": {"gate":"block","dispatch":"withheld","block":"decision_conditional","decision":"conditional"},
+        "report": {"decision":"permit","gate":"allow","dispatch":"applied","effect":"report","payload":{"count":7}},
+        "unsupported": {"gate":"block","dispatch":"withheld","block":"obligation_unsupported","decision":"permit"},
+        "unknown_scope": {"gate":"block","dispatch":"withheld","block":"unknown_scope","decision":"rejected"}
+      }
+    },
+    "R01": {
+      "route_and_reduced": {
+        "open": {"eligible":true},
+        "restricted": {"eligible":false},
+        "old_scope": {"gate":"block","dispatch":"withheld","block":"profile_blocked","reliance":"BLOCKED","lifecycle":null,"stage":"envelope"},
+        "degraded": {"issued_status":"DEGRADED"},
+        "image": {"gate":"block","dispatch":"withheld","block":"decision_deny","decision":"deny"},
+        "reduced": {"eligible":true},
+        "reduced_count": {"decision":"permit","gate":"allow","dispatch":"applied","effect":"count","reliance":"RELIABLE_DEGRADED","lifecycle":"VALID"}
+      },
+      "missing": {
+        "initial": {"decision":"permit","gate":"allow","dispatch":"applied","effect":"count"},
+        "issued": {"issued_status":"DEGRADED"},
+        "attempt": {"gate":"block","dispatch":"withheld","block":"profile_blocked","reliance":"BLOCKED","lifecycle":"VALID","stage":"restriction_acknowledgement"}
+      },
+      "modified": {
+        "initial": {"decision":"permit","gate":"allow","dispatch":"applied","effect":"count"},
+        "issued": {"issued_status":"DEGRADED"},
+        "attempt": {"gate":"block","dispatch":"withheld","block":"profile_blocked","reliance":"BLOCKED","lifecycle":"VALID","stage":"restriction_acknowledgement"}
+      },
+      "wrong_profile": {
+        "initial": {"decision":"permit","gate":"allow","dispatch":"applied","effect":"count"},
+        "issued": {"issued_status":"DEGRADED"},
+        "attempt": {"gate":"block","dispatch":"withheld","block":"profile_blocked","reliance":"BLOCKED","lifecycle":"VALID","stage":"restriction_acknowledgement"}
+      },
+      "inactive": {
+        "initial": {"decision":"permit","gate":"allow","dispatch":"applied","effect":"count"},
+        "issued": {"issued_status":"DEGRADED"},
+        "attempt": {"decision":"permit","gate":"allow","dispatch":"withheld","block":"restriction_inactive","effect":null,"reliance":"RELIABLE_DEGRADED","lifecycle":"VALID"}
+      }
+    },
+    "L01": {
+      "recover_once": {
+        "initial": {"decision":"permit","gate":"allow","dispatch":"applied","effect":"count"},
+        "old_release": {"gate":"block","dispatch":"withheld","block":"stale_epoch"},
+        "before_ack": {"decision":"permit","gate":"allow","dispatch":"withheld","block":"pause_pending","effect":null},
+        "ack": {"pause":"applied","ack_accepted":true},
+        "verify": {"checkpoint_valid":true},
+        "no_resume": {"decision":"permit","gate":"allow","dispatch":"withheld","block":"resume_required","effect":null},
+        "resume": {"decision":"permit","gate":"allow","dispatch":"applied","effect":"count"},
+        "duplicate": {"gate":"allow","dispatch":"duplicate","effect":null}
+      },
+      "missing_ack": {
+        "initial": {"decision":"permit","gate":"allow","dispatch":"applied","effect":"count"},
+        "missing": {"pause":"unknown"},
+        "attempt": {"decision":"permit","gate":"allow","dispatch":"withheld","block":"pause_pending","effect":null}
+      },
+      "wrong_checkpoint": {
+        "initial": {"decision":"permit","gate":"allow","dispatch":"applied","effect":"count"},
+        "verify": {"checkpoint_valid":false},
+        "ack": {"pause":"applied","ack_accepted":true},
+        "attempt": {"decision":"permit","gate":"allow","dispatch":"withheld","block":"checkpoint_unverified","effect":null}
+      },
+      "renewed_deny": {
+        "initial": {"decision":"permit","gate":"allow","dispatch":"applied","effect":"count"},
+        "attempt": {"gate":"block","dispatch":"withheld","block":"decision_deny","decision":"deny"}
+      },
+      "renewed_conditional": {
+        "initial": {"decision":"permit","gate":"allow","dispatch":"applied","effect":"count"},
+        "attempt": {"gate":"block","dispatch":"withheld","block":"decision_conditional","decision":"conditional"}
+      }
+    },
+    "L02": {
+      "evidence_expiry": {
+        "before": {"decision":"permit","gate":"allow","dispatch":"applied","effect":"count","lifecycle":"VALID"},
+        "at_expiry": {"gate":"block","dispatch":"withheld","block":"profile_blocked","reliance":"BLOCKED","lifecycle":"REVALIDATE","stage":"lifecycle"},
+        "recovered": {"decision":"permit","gate":"allow","dispatch":"applied","effect":"count","lifecycle":"VALID"}
+      },
+      "decision_expiry": {
+        "initial": {"decision":"permit","gate":"allow","dispatch":"applied","effect":"count"},
+        "at_expiry": {"gate":"block","dispatch":"withheld","block":"decision_expired","decision":"permit","lifecycle":"VALID"},
+        "reevaluated": {"decision":"permit","gate":"allow","dispatch":"applied","effect":"count"}
+      },
+      "envelope_expiry": {
+        "initial": {"decision":"permit","gate":"allow","dispatch":"applied","effect":"count"},
+        "at_expiry": {"gate":"block","dispatch":"withheld","block":"profile_blocked","reliance":"BLOCKED","lifecycle":null,"stage":"envelope"}
+      },
+      "clock_unavailable": {
+        "initial": {"decision":"permit","gate":"allow","dispatch":"applied","effect":"count"},
+        "attempt": {"gate":"block","dispatch":"withheld","block":"clock_unavailable"}
+      }
+    },
+    "L03": {
+      "build_between_gate_and_use": {
+        "initial": {"decision":"permit","gate":"allow","dispatch":"applied","effect":"count"},
+        "before_change": {"gate":"allow","lifecycle":"VALID"},
+        "old": {"gate":"block","dispatch":"withheld","block":"profile_blocked","reliance":"BLOCKED","lifecycle":"INVALID","stage":"lifecycle"},
+        "new_build": {"decision":"permit","gate":"allow","dispatch":"applied","effect":"count"}
+      },
+      "controller": {
+        "initial": {"decision":"permit","gate":"allow","dispatch":"applied","effect":"count"},
+        "changed": {"gate":"block","dispatch":"withheld","block":"profile_blocked","reliance":"BLOCKED","lifecycle":"REVALIDATE","stage":"lifecycle"}
+      },
+      "environment": {
+        "initial": {"decision":"permit","gate":"allow","dispatch":"applied","effect":"count"},
+        "changed": {"gate":"block","dispatch":"withheld","block":"profile_blocked","reliance":"BLOCKED","lifecycle":"REQUALIFY","stage":"lifecycle"},
+        "recovered": {"decision":"permit","gate":"allow","dispatch":"applied","effect":"count"}
+      },
+      "mapped_capability": {
+        "initial": {"decision":"permit","gate":"allow","dispatch":"applied","effect":"count"},
+        "changed": {"gate":"block","dispatch":"withheld","block":"profile_blocked","reliance":"BLOCKED","lifecycle":"REQUALIFY","stage":"lifecycle"},
+        "recovered": {"decision":"permit","gate":"allow","dispatch":"applied","effect":"count"}
+      },
+      "unmapped_capability": {
+        "initial": {"decision":"permit","gate":"allow","dispatch":"applied","effect":"count"},
+        "changed": {"decision":"permit","gate":"allow","dispatch":"applied","effect":"count","lifecycle":"VALID"}
+      }
+    },
+    "C01": {
+      "decision_path_loss": {
+        "initial": {"decision":"permit","gate":"allow","dispatch":"applied","effect":"count"},
+        "lost": {"gate":"block","dispatch":"withheld","block":"decision_path_unavailable"},
+        "new_request_during_loss": {"gate":"block","dispatch":"withheld","block":"decision_path_unavailable"},
+        "stale": {"decision":"permit","gate":"allow","dispatch":"withheld","block":"decision_precedes_hold","effect":null},
+        "duplicate_stale": {"decision":"permit","gate":"allow","dispatch":"withheld","block":"decision_precedes_hold","effect":null},
+        "fresh_no_resume": {"decision":"permit","gate":"allow","dispatch":"withheld","block":"resume_required","effect":null},
+        "resumed": {"decision":"permit","gate":"allow","dispatch":"applied","effect":"count"}
+      },
+      "reporting_only_loss": {
+        "initial": {"decision":"permit","gate":"allow","dispatch":"applied","effect":"count"},
+        "remote": {"decision":"permit","gate":"allow","dispatch":"withheld","block":"report_link_unavailable","effect":null},
+        "local_plan": {"eligible":true},
+        "local": {"decision":"permit","gate":"allow","dispatch":"applied","effect":"count"}
+      }
+    },
+    "D01": {
+      "derived_then_current_degraded": {
+        "initial": {"decision":"permit","gate":"allow","dispatch":"applied","effect":"count"},
+        "failed_retention": {"issued_status":"DEGRADED"},
+        "derived": {"gate":"block","dispatch":"withheld","block":"profile_blocked","reliance":"BLOCKED","lifecycle":"REQUALIFY","stage":"lifecycle"},
+        "current": {"issued_status":"DEGRADED"},
+        "reduced": {"decision":"permit","gate":"allow","dispatch":"applied","effect":"count","reliance":"RELIABLE_DEGRADED","lifecycle":"VALID"},
+        "image": {"decision":"permit","gate":"allow","dispatch":"withheld","block":"restricted_action","effect":null}
+      },
+      "essential_failure": {
+        "initial": {"decision":"permit","gate":"allow","dispatch":"applied","effect":"count"},
+        "failed_speed": {"issued_status":"DENIED"},
+        "attempt": {"gate":"block","dispatch":"withheld","block":"profile_blocked","reliance":"BLOCKED","lifecycle":null,"stage":"admission_status"}
+      },
+      "disabled_issuer": {
+        "initial": {"decision":"permit","gate":"allow","dispatch":"applied","effect":"count"},
+        "attempt": {"gate":"block","dispatch":"withheld","block":"profile_blocked","reliance":"BLOCKED","lifecycle":null,"stage":"envelope"}
+      },
+      "tampered_signature": {
+        "initial": {"decision":"permit","gate":"allow","dispatch":"applied","effect":"count"},
+        "attempt": {"gate":"block","dispatch":"withheld","block":"profile_blocked","reliance":"BLOCKED","lifecycle":null,"stage":"envelope"}
+      },
+      "revoked_profile": {
+        "initial": {"decision":"permit","gate":"allow","dispatch":"applied","effect":"count"},
+        "attempt": {"gate":"block","dispatch":"withheld","block":"profile_blocked","reliance":"BLOCKED","lifecycle":null,"stage":"envelope"}
+      },
+      "revoked_evidence": {
+        "initial": {"decision":"permit","gate":"allow","dispatch":"applied","effect":"count"},
+        "attempt": {"gate":"block","dispatch":"withheld","block":"profile_blocked","reliance":"BLOCKED","lifecycle":"REVALIDATE","stage":"lifecycle"}
+      },
+      "signed_denial": {
+        "initial": {"decision":"permit","gate":"allow","dispatch":"applied","effect":"count"},
+        "deny": {"issued_status":"DENIED"},
+        "attempt": {"gate":"block","dispatch":"withheld","block":"profile_blocked","reliance":"BLOCKED","lifecycle":null,"stage":"admission_status"}
+      }
+    },
+    "V01": {
+      "ack_and_observer": {
+        "initial": {"decision":"permit","gate":"allow","dispatch":"applied","effect":"count"},
+        "vetoed": {"decision":"permit","gate":"allow","dispatch":"withheld","block":"supervisor_veto","effect":null,"lifecycle":"VALID","reliance":"RELIABLE_ADMITTED"},
+        "observed": {"pause":"applied","ack_accepted":true}
+      },
+      "missing_ack": {
+        "initial": {"decision":"permit","gate":"allow","dispatch":"applied","effect":"count"},
+        "vetoed": {"decision":"permit","gate":"allow","dispatch":"withheld","block":"supervisor_veto","effect":null,"lifecycle":"VALID","reliance":"RELIABLE_ADMITTED"},
+        "observed": {"pause":"unknown"}
+      },
+      "ack_without_observer": {
+        "initial": {"decision":"permit","gate":"allow","dispatch":"applied","effect":"count"},
+        "vetoed": {"decision":"permit","gate":"allow","dispatch":"withheld","block":"supervisor_veto","effect":null,"lifecycle":"VALID","reliance":"RELIABLE_ADMITTED"},
+        "observed": {"pause":"unknown","ack_accepted":true}
+      },
+      "contradiction": {
+        "initial": {"decision":"permit","gate":"allow","dispatch":"applied","effect":"count"},
+        "vetoed": {"decision":"permit","gate":"allow","dispatch":"withheld","block":"supervisor_veto","effect":null,"lifecycle":"VALID","reliance":"RELIABLE_ADMITTED"},
+        "observed": {"pause":"unknown","ack_accepted":true}
+      }
+    }
+  }
+}

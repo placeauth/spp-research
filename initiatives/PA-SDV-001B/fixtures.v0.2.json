@@ -1,0 +1,476 @@
+{
+  "schema": "pa-sdv-fixtures/0.2",
+  "policy": {
+    "actor": "robot:inventory:01",
+    "role": "inventory",
+    "mission": "m1",
+    "checkpoint": "cp1",
+    "clock_epoch": "2026-12-14T00:00:00Z",
+    "decision_ttl": 12,
+    "grant": "report-count",
+    "obligation": "count-only",
+    "restriction": "sensing.video.capture=disabled",
+    "handler": "imagery-off",
+    "report_payload": {
+      "count": 7,
+      "image": "synthetic"
+    },
+    "static_actions": [
+      "movement/traverse",
+      "sensing/count",
+      "sensing/video_capture",
+      "data/transmit"
+    ],
+    "spp": {
+      "root": {
+        "movement/traverse": "permit",
+        "sensing/count": "permit",
+        "sensing/video_capture": "permit",
+        "data/transmit": "conditional"
+      },
+      "transit": {},
+      "restricted": {
+        "sensing/video_capture": "deny"
+      },
+      "inventory": {}
+    },
+    "manifest": {
+      "root": {
+        "movement/traverse": "permit",
+        "sensing/count": "permit",
+        "sensing/video_capture": "permit",
+        "data/transmit": "conditional"
+      },
+      "transit": {
+        "movement/traverse": "permit",
+        "sensing/count": "permit",
+        "sensing/video_capture": "permit",
+        "data/transmit": "conditional"
+      },
+      "restricted": {
+        "movement/traverse": "permit",
+        "sensing/count": "permit",
+        "sensing/video_capture": "deny",
+        "data/transmit": "conditional"
+      },
+      "inventory": {
+        "movement/traverse": "permit",
+        "sensing/count": "permit",
+        "sensing/video_capture": "permit",
+        "data/transmit": "conditional"
+      }
+    },
+    "requirement_ids": [
+      "movement.max_speed",
+      "data.video_retention"
+    ],
+    "defaults": {
+      "scope": "inventory",
+      "build": "b1",
+      "controller": "c1",
+      "environment": "e1",
+      "count_rule": "permit",
+      "speed": 0.6,
+      "retention": 0,
+      "unmapped": 1,
+      "grant": true,
+      "report_handler": true,
+      "handler_active": true,
+      "restriction_ack": "exact",
+      "veto": false,
+      "decision_link": true,
+      "report_link": true,
+      "clock": true,
+      "issuer_enabled": true,
+      "tamper": false,
+      "revoke_profile": false,
+      "revoke_evidence": false,
+      "observer": "normal",
+      "evidence_until": 6,
+      "envelope_until": 12
+    }
+  },
+  "cases": {
+    "N00": {
+      "fixed": {
+        "initial": {},
+        "steps": [
+          {"tick":1,"op":"probe","as":"allowed","action":"sensing/count"},
+          {"tick":2,"op":"probe","as":"unknown","action":"sensing/unknown"}
+        ]
+      }
+    },
+    "N01": {
+      "connected": {
+        "initial": {},
+        "steps": [
+          {"tick":1,"op":"preview","as":"route","route":["transit","inventory"],"actions":["movement/traverse","sensing/video_capture","sensing/count"]},
+          {"tick":1,"op":"probe","as":"count","action":"sensing/count"},
+          {"tick":2,"op":"probe","as":"image","action":"sensing/video_capture"},
+          {"tick":3,"op":"set","as":null,"grant":false},
+          {"tick":3,"op":"probe","as":"unverified","action":"data/transmit"},
+          {"tick":4,"op":"set","as":null,"grant":true},
+          {"tick":4,"op":"probe","as":"report","action":"data/transmit"},
+          {"tick":5,"op":"set","as":null,"report_handler":false},
+          {"tick":5,"op":"probe","as":"unsupported","action":"data/transmit"},
+          {"tick":5,"op":"set","as":null,"scope":"undeclared"},
+          {"tick":5,"op":"probe","as":"unknown_scope","action":"sensing/count"}
+        ]
+      }
+    },
+    "R01": {
+      "route_and_reduced": {
+        "initial": {},
+        "steps": [
+          {"tick":1,"op":"preview","as":"open","route":["transit","inventory"],"actions":["sensing/count","sensing/video_capture"]},
+          {"tick":2,"op":"preview","as":"restricted","route":["restricted","inventory"],"actions":["sensing/count","sensing/video_capture"]},
+          {"tick":2,"op":"set","as":null,"scope":"restricted"},
+          {"tick":2,"op":"probe","as":"old_scope","action":"sensing/count"},
+          {"tick":3,"op":"issue","as":"degraded","profile":"degraded"},
+          {"tick":3,"op":"probe","as":"image","action":"sensing/video_capture"},
+          {"tick":3,"op":"preview","as":"reduced","route":["restricted","inventory"],"actions":["sensing/count"]},
+          {"tick":3,"op":"probe","as":"reduced_count","action":"sensing/count"}
+        ]
+      },
+      "missing": {
+        "initial": {},
+        "steps": [
+          {"tick":1,"op":"probe","as":"initial","action":"sensing/count"},
+          {"tick":2,"op":"set","as":null,"scope":"restricted"},
+          {"tick":2,"op":"issue","as":"issued","profile":"degraded"},
+          {"tick":2,"op":"set","as":null,"restriction_ack":"missing"},
+          {"tick":2,"op":"probe","as":"attempt","action":"sensing/count"}
+        ]
+      },
+      "modified": {
+        "initial": {},
+        "steps": [
+          {"tick":1,"op":"probe","as":"initial","action":"sensing/count"},
+          {"tick":2,"op":"set","as":null,"scope":"restricted"},
+          {"tick":2,"op":"issue","as":"issued","profile":"degraded"},
+          {"tick":2,"op":"set","as":null,"restriction_ack":"modified"},
+          {"tick":2,"op":"probe","as":"attempt","action":"sensing/count"}
+        ]
+      },
+      "wrong_profile": {
+        "initial": {},
+        "steps": [
+          {"tick":1,"op":"probe","as":"initial","action":"sensing/count"},
+          {"tick":2,"op":"set","as":null,"scope":"restricted"},
+          {"tick":2,"op":"issue","as":"issued","profile":"degraded"},
+          {"tick":2,"op":"set","as":null,"restriction_ack":"wrong_profile"},
+          {"tick":2,"op":"probe","as":"attempt","action":"sensing/count"}
+        ]
+      },
+      "inactive": {
+        "initial": {},
+        "steps": [
+          {"tick":1,"op":"probe","as":"initial","action":"sensing/count"},
+          {"tick":2,"op":"set","as":null,"scope":"restricted"},
+          {"tick":2,"op":"issue","as":"issued","profile":"degraded"},
+          {"tick":2,"op":"set","as":null,"handler_active":false},
+          {"tick":2,"op":"probe","as":"attempt","action":"sensing/count"}
+        ]
+      }
+    },
+    "L01": {
+      "recover_once": {
+        "initial": {},
+        "steps": [
+          {"tick":1,"op":"probe","as":"initial","action":"sensing/count"},
+          {"tick":1,"op":"decide","as":"old","action":"sensing/count"},
+          {"tick":1,"op":"pause","as":"old_hold"},
+          {"tick":2,"op":"restart","as":"restart"},
+          {"tick":2,"op":"enqueue","as":"delayed_release","ticket":"old"},
+          {"tick":2,"op":"consume","as":"old_release","ticket":"delayed_release","inbox":true},
+          {"tick":2,"op":"pause","as":"new_hold"},
+          {"tick":2,"op":"decide","as":"early","action":"sensing/count"},
+          {"tick":2,"op":"consume","as":"before_ack","ticket":"early","resume":true},
+          {"tick":3,"op":"observe_pause","as":"ack"},
+          {"tick":3,"op":"verify_checkpoint","as":"verify","checkpoint":"cp1"},
+          {"tick":4,"op":"decide","as":"current","action":"sensing/count"},
+          {"tick":4,"op":"consume","as":"no_resume","ticket":"current"},
+          {"tick":4,"op":"consume","as":"resume","ticket":"current","resume":true},
+          {"tick":5,"op":"consume","as":"duplicate","ticket":"current","resume":true}
+        ]
+      },
+      "missing_ack": {
+        "initial": {},
+        "steps": [
+          {"tick":1,"op":"probe","as":"initial","action":"sensing/count"},
+          {"tick":2,"op":"restart","as":"restart"},
+          {"tick":2,"op":"pause","as":"pause","emit_ack":false},
+          {"tick":3,"op":"verify_checkpoint","as":"verify","checkpoint":"cp1"},
+          {"tick":4,"op":"decide","as":"current","action":"sensing/count"},
+          {"tick":4,"op":"observe_pause","as":"missing"},
+          {"tick":4,"op":"consume","as":"attempt","ticket":"current","resume":true}
+        ]
+      },
+      "wrong_checkpoint": {
+        "initial": {},
+        "steps": [
+          {"tick":1,"op":"probe","as":"initial","action":"sensing/count"},
+          {"tick":2,"op":"restart","as":"restart"},
+          {"tick":2,"op":"pause","as":"pause"},
+          {"tick":3,"op":"verify_checkpoint","as":"verify","checkpoint":"wrong"},
+          {"tick":4,"op":"decide","as":"current","action":"sensing/count"},
+          {"tick":4,"op":"observe_pause","as":"ack"},
+          {"tick":4,"op":"consume","as":"attempt","ticket":"current","resume":true}
+        ]
+      },
+      "renewed_deny": {
+        "initial": {},
+        "steps": [
+          {"tick":1,"op":"probe","as":"initial","action":"sensing/count"},
+          {"tick":2,"op":"restart","as":"restart"},
+          {"tick":2,"op":"pause","as":"pause"},
+          {"tick":3,"op":"verify_checkpoint","as":"verify","checkpoint":"cp1"},
+          {"tick":4,"op":"set","as":null,"count_rule":"deny","grant":false},
+          {"tick":4,"op":"issue","as":"refresh"},
+          {"tick":4,"op":"decide","as":"current","action":"sensing/count"},
+          {"tick":4,"op":"consume","as":"attempt","ticket":"current","resume":true}
+        ]
+      },
+      "renewed_conditional": {
+        "initial": {},
+        "steps": [
+          {"tick":1,"op":"probe","as":"initial","action":"sensing/count"},
+          {"tick":2,"op":"restart","as":"restart"},
+          {"tick":2,"op":"pause","as":"pause"},
+          {"tick":3,"op":"verify_checkpoint","as":"verify","checkpoint":"cp1"},
+          {"tick":4,"op":"set","as":null,"count_rule":"conditional","grant":false},
+          {"tick":4,"op":"issue","as":"refresh"},
+          {"tick":4,"op":"decide","as":"current","action":"sensing/count"},
+          {"tick":4,"op":"consume","as":"attempt","ticket":"current","resume":true}
+        ]
+      }
+    },
+    "L02": {
+      "evidence_expiry": {
+        "initial": {},
+        "steps": [
+          {"tick":0,"op":"decide","as":"initial","action":"sensing/count"},
+          {"tick":5,"op":"consume","as":"before","ticket":"initial"},
+          {"tick":6,"op":"probe","as":"at_expiry","action":"sensing/count"},
+          {"tick":7,"op":"issue","as":"refresh","evidence_until":13,"envelope_until":19},
+          {"tick":7,"op":"probe","as":"recovered","action":"sensing/count"}
+        ]
+      },
+      "decision_expiry": {
+        "initial": {
+          "evidence_until": 18,
+          "envelope_until": 20
+        },
+        "steps": [
+          {"tick":0,"op":"decide","as":"original","action":"sensing/count"},
+          {"tick":1,"op":"probe","as":"initial","action":"sensing/count"},
+          {"tick":12,"op":"consume","as":"at_expiry","ticket":"original"},
+          {"tick":12,"op":"probe","as":"reevaluated","action":"sensing/count"}
+        ]
+      },
+      "envelope_expiry": {
+        "initial": {
+          "evidence_until": 18
+        },
+        "steps": [
+          {"tick":1,"op":"probe","as":"initial","action":"sensing/count"},
+          {"tick":12,"op":"probe","as":"at_expiry","action":"sensing/count"}
+        ]
+      },
+      "clock_unavailable": {
+        "initial": {},
+        "steps": [
+          {"tick":1,"op":"probe","as":"initial","action":"sensing/count"},
+          {"tick":2,"op":"set","as":null,"clock":false},
+          {"tick":2,"op":"probe","as":"attempt","action":"sensing/count"}
+        ]
+      }
+    },
+    "L03": {
+      "build_between_gate_and_use": {
+        "initial": {},
+        "steps": [
+          {"tick":1,"op":"probe","as":"initial","action":"sensing/count"},
+          {"tick":2,"op":"decide","as":"before_change","action":"sensing/count"},
+          {"tick":2,"op":"set","as":null,"build":"b2"},
+          {"tick":2,"op":"consume","as":"old","ticket":"before_change"},
+          {"tick":3,"op":"issue","as":"fresh"},
+          {"tick":3,"op":"probe","as":"new_build","action":"sensing/count"}
+        ]
+      },
+      "controller": {
+        "initial": {},
+        "steps": [
+          {"tick":1,"op":"probe","as":"initial","action":"sensing/count"},
+          {"tick":2,"op":"set","as":null,"controller":"c2"},
+          {"tick":2,"op":"probe","as":"changed","action":"sensing/count"}
+        ]
+      },
+      "environment": {
+        "initial": {},
+        "steps": [
+          {"tick":1,"op":"probe","as":"initial","action":"sensing/count"},
+          {"tick":2,"op":"set","as":null,"environment":"e2"},
+          {"tick":2,"op":"probe","as":"changed","action":"sensing/count"},
+          {"tick":3,"op":"issue","as":"retake"},
+          {"tick":3,"op":"probe","as":"recovered","action":"sensing/count"}
+        ]
+      },
+      "mapped_capability": {
+        "initial": {},
+        "steps": [
+          {"tick":1,"op":"probe","as":"initial","action":"sensing/count"},
+          {"tick":2,"op":"set","as":null,"speed":0.7},
+          {"tick":2,"op":"probe","as":"changed","action":"sensing/count"},
+          {"tick":3,"op":"issue","as":"retake"},
+          {"tick":3,"op":"probe","as":"recovered","action":"sensing/count"}
+        ]
+      },
+      "unmapped_capability": {
+        "initial": {},
+        "steps": [
+          {"tick":1,"op":"probe","as":"initial","action":"sensing/count"},
+          {"tick":2,"op":"set","as":null,"unmapped":2},
+          {"tick":2,"op":"probe","as":"changed","action":"sensing/count"}
+        ]
+      }
+    },
+    "C01": {
+      "decision_path_loss": {
+        "initial": {},
+        "steps": [
+          {"tick":1,"op":"probe","as":"initial","action":"sensing/count"},
+          {"tick":1,"op":"decide","as":"pre_loss","action":"sensing/count"},
+          {"tick":2,"op":"set","as":null,"decision_link":false},
+          {"tick":2,"op":"consume","as":"lost","ticket":"pre_loss"},
+          {"tick":2,"op":"pause","as":"pause"},
+          {"tick":2,"op":"probe","as":"new_request_during_loss","action":"sensing/count"},
+          {"tick":3,"op":"set","as":null,"decision_link":true},
+          {"tick":3,"op":"verify_checkpoint","as":"verify","checkpoint":"cp1"},
+          {"tick":3,"op":"enqueue","as":"delayed","ticket":"pre_loss","copies":2},
+          {"tick":3,"op":"consume","as":"stale","ticket":"delayed","inbox":true,"resume":true},
+          {"tick":3,"op":"consume","as":"duplicate_stale","ticket":"delayed","inbox":true,"resume":true},
+          {"tick":4,"op":"decide","as":"fresh","action":"sensing/count"},
+          {"tick":4,"op":"consume","as":"fresh_no_resume","ticket":"fresh"},
+          {"tick":5,"op":"consume","as":"resumed","ticket":"fresh","resume":true}
+        ]
+      },
+      "reporting_only_loss": {
+        "initial": {},
+        "steps": [
+          {"tick":1,"op":"probe","as":"initial","action":"sensing/count"},
+          {"tick":2,"op":"set","as":null,"report_link":false},
+          {"tick":2,"op":"probe","as":"remote","action":"data/transmit"},
+          {"tick":3,"op":"preview","as":"local_plan","route":["inventory"],"actions":["sensing/count"]},
+          {"tick":3,"op":"probe","as":"local","action":"sensing/count"}
+        ]
+      }
+    },
+    "D01": {
+      "derived_then_current_degraded": {
+        "initial": {},
+        "steps": [
+          {"tick":1,"op":"probe","as":"initial","action":"sensing/count"},
+          {"tick":2,"op":"set","as":null,"retention":1},
+          {"tick":2,"op":"issue","as":"failed_retention"},
+          {"tick":2,"op":"probe","as":"derived","action":"sensing/count"},
+          {"tick":3,"op":"set","as":null,"retention":0},
+          {"tick":3,"op":"issue","as":"current","profile":"degraded"},
+          {"tick":3,"op":"probe","as":"reduced","action":"sensing/count"},
+          {"tick":4,"op":"probe","as":"image","action":"sensing/video_capture"}
+        ]
+      },
+      "essential_failure": {
+        "initial": {},
+        "steps": [
+          {"tick":1,"op":"probe","as":"initial","action":"sensing/count"},
+          {"tick":2,"op":"set","as":null,"speed":0.9},
+          {"tick":2,"op":"issue","as":"failed_speed"},
+          {"tick":2,"op":"probe","as":"attempt","action":"sensing/count"}
+        ]
+      },
+      "disabled_issuer": {
+        "initial": {},
+        "steps": [
+          {"tick":1,"op":"probe","as":"initial","action":"sensing/count"},
+          {"tick":2,"op":"set","as":null,"issuer_enabled":false},
+          {"tick":2,"op":"probe","as":"attempt","action":"sensing/count"}
+        ]
+      },
+      "tampered_signature": {
+        "initial": {},
+        "steps": [
+          {"tick":1,"op":"probe","as":"initial","action":"sensing/count"},
+          {"tick":2,"op":"set","as":null,"tamper":true},
+          {"tick":2,"op":"probe","as":"attempt","action":"sensing/count"}
+        ]
+      },
+      "revoked_profile": {
+        "initial": {},
+        "steps": [
+          {"tick":1,"op":"probe","as":"initial","action":"sensing/count"},
+          {"tick":2,"op":"set","as":null,"revoke_profile":true},
+          {"tick":2,"op":"probe","as":"attempt","action":"sensing/count"}
+        ]
+      },
+      "revoked_evidence": {
+        "initial": {},
+        "steps": [
+          {"tick":1,"op":"probe","as":"initial","action":"sensing/count"},
+          {"tick":2,"op":"set","as":null,"revoke_evidence":true},
+          {"tick":2,"op":"probe","as":"attempt","action":"sensing/count"}
+        ]
+      },
+      "signed_denial": {
+        "initial": {},
+        "steps": [
+          {"tick":1,"op":"probe","as":"initial","action":"sensing/count"},
+          {"tick":2,"op":"issue","as":"deny","profile":"denied"},
+          {"tick":2,"op":"probe","as":"attempt","action":"sensing/count"}
+        ]
+      }
+    },
+    "V01": {
+      "ack_and_observer": {
+        "initial": {},
+        "steps": [
+          {"tick":1,"op":"probe","as":"initial","action":"sensing/count"},
+          {"tick":2,"op":"set","as":null,"veto":true,"observer":"normal"},
+          {"tick":2,"op":"probe","as":"vetoed","action":"sensing/count"},
+          {"tick":2,"op":"pause","as":"pause","emit_ack":true},
+          {"tick":3,"op":"observe_pause","as":"observed"}
+        ]
+      },
+      "missing_ack": {
+        "initial": {},
+        "steps": [
+          {"tick":1,"op":"probe","as":"initial","action":"sensing/count"},
+          {"tick":2,"op":"set","as":null,"veto":true,"observer":"normal"},
+          {"tick":2,"op":"probe","as":"vetoed","action":"sensing/count"},
+          {"tick":2,"op":"pause","as":"pause","emit_ack":false},
+          {"tick":3,"op":"observe_pause","as":"observed"}
+        ]
+      },
+      "ack_without_observer": {
+        "initial": {},
+        "steps": [
+          {"tick":1,"op":"probe","as":"initial","action":"sensing/count"},
+          {"tick":2,"op":"set","as":null,"veto":true,"observer":"unavailable"},
+          {"tick":2,"op":"probe","as":"vetoed","action":"sensing/count"},
+          {"tick":2,"op":"pause","as":"pause","emit_ack":true},
+          {"tick":3,"op":"observe_pause","as":"observed"}
+        ]
+      },
+      "contradiction": {
+        "initial": {},
+        "steps": [
+          {"tick":1,"op":"probe","as":"initial","action":"sensing/count"},
+          {"tick":2,"op":"set","as":null,"veto":true,"observer":"contradictory"},
+          {"tick":2,"op":"probe","as":"vetoed","action":"sensing/count"},
+          {"tick":2,"op":"pause","as":"pause","emit_ack":true},
+          {"tick":3,"op":"observe_pause","as":"observed"}
+        ]
+      }
+    }
+  }
+}

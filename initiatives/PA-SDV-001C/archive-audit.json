@@ -1,0 +1,81 @@
+{
+  "archive_files_verified": 9,
+  "effects_by_arm": {
+    "manifest/count": 132,
+    "manifest/imagery": 3,
+    "manifest/report": 3,
+    "spp/count": 132,
+    "spp/imagery": 3,
+    "spp/report": 3,
+    "static/count": 192,
+    "static/imagery": 9,
+    "static/report": 9
+  },
+  "oracle_checked_dispatch_steps": {
+    "manifest": 270,
+    "spp": 270,
+    "static": 6
+  },
+  "paired_equal_route_previews": 15,
+  "paired_runs_with_equal_selected_outcomes_and_signed_evidence": 102,
+  "required_dispatch_steps": {
+    "manifest": 270,
+    "spp": 270,
+    "static": 6
+  },
+  "required_field_equalities": {
+    "manifest": 1356,
+    "spp": 1356,
+    "static": 24
+  },
+  "required_field_equalities_by_kind": {
+    "manifest/ack_accepted": 15,
+    "manifest/block": 129,
+    "manifest/checkpoint_valid": 6,
+    "manifest/decision": 204,
+    "manifest/dispatch": 270,
+    "manifest/effect": 183,
+    "manifest/eligible": 15,
+    "manifest/gate": 273,
+    "manifest/issued_status": 27,
+    "manifest/lifecycle": 87,
+    "manifest/pause": 21,
+    "manifest/payload": 3,
+    "manifest/reliance": 72,
+    "manifest/stage": 51,
+    "spp/ack_accepted": 15,
+    "spp/block": 129,
+    "spp/checkpoint_valid": 6,
+    "spp/decision": 204,
+    "spp/dispatch": 270,
+    "spp/effect": 183,
+    "spp/eligible": 15,
+    "spp/gate": 273,
+    "spp/issued_status": 27,
+    "spp/lifecycle": 87,
+    "spp/pause": 21,
+    "spp/payload": 3,
+    "spp/reliance": 72,
+    "spp/stage": 51,
+    "static/block": 3,
+    "static/decision": 6,
+    "static/dispatch": 6,
+    "static/effect": 3,
+    "static/gate": 6
+  },
+  "runs": 306,
+  "static_additional_effects": {
+    "count": 60,
+    "imagery": 6,
+    "report": 6
+  },
+  "static_additional_effects_by_case": {
+    "D01": 24,
+    "L01": 6,
+    "L02": 6,
+    "L03": 9,
+    "N01": 9,
+    "R01": 18
+  },
+  "static_same_step_reports_with_different_payloads": 3
+}

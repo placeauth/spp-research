@@ -1,0 +1,907 @@
+{
+  "schema": "pa-sdv-regressions/0.3",
+  "navigation_edges": [
+    [
+      "root",
+      "transit"
+    ],
+    [
+      "root",
+      "restricted"
+    ],
+    [
+      "root",
+      "inventory"
+    ],
+    [
+      "transit",
+      "inventory"
+    ],
+    [
+      "restricted",
+      "inventory"
+    ]
+  ],
+  "original_oracle_changes": {
+    "C01": {
+      "reporting_only_loss": {
+        "local": {
+          "decision": "permit",
+          "gate": "allow",
+          "dispatch": "withheld",
+          "block": "reduced_approval_required",
+          "effect": null
+        }
+      }
+    }
+  },
+  "cases": {
+    "AUTH_PREVIEW": {
+      "decision_link_only": {
+        "initial": {},
+        "steps": [
+          {
+            "tick": 1,
+            "op": "set",
+            "as": null,
+            "decision_link": false
+          },
+          {
+            "tick": 1,
+            "op": "preview",
+            "as": "route",
+            "route": [
+              "inventory"
+            ],
+            "actions": [
+              "sensing/count"
+            ]
+          },
+          {
+            "tick": 1,
+            "op": "probe",
+            "as": "count",
+            "action": "sensing/count"
+          }
+        ],
+        "expected": {
+          "route": {
+            "navigation_feasible": true,
+            "application_eligibility": "unavailable",
+            "decision_evidence": "unavailable",
+            "admission_evidence": "unavailable",
+            "execution_permission": "not_granted",
+            "eligible": false,
+            "decisions": []
+          },
+          "count": {
+            "gate": "block",
+            "dispatch": "withheld",
+            "block": "decision_path_unavailable",
+            "effect": null
+          }
+        }
+      },
+      "clock_only": {
+        "initial": {},
+        "steps": [
+          {
+            "tick": 1,
+            "op": "set",
+            "as": null,
+            "clock": false
+          },
+          {
+            "tick": 1,
+            "op": "preview",
+            "as": "route",
+            "route": [
+              "inventory"
+            ],
+            "actions": [
+              "sensing/count"
+            ]
+          },
+          {
+            "tick": 1,
+            "op": "probe",
+            "as": "count",
+            "action": "sensing/count"
+          }
+        ],
+        "expected": {
+          "route": {
+            "navigation_feasible": true,
+            "application_eligibility": "unavailable",
+            "decision_evidence": "unavailable",
+            "admission_evidence": "unavailable",
+            "execution_permission": "not_granted",
+            "eligible": false,
+            "decisions": []
+          },
+          "count": {
+            "gate": "block",
+            "dispatch": "withheld",
+            "block": "clock_unavailable",
+            "effect": null
+          }
+        }
+      },
+      "disconnected_preview": {
+        "initial": {},
+        "steps": [
+          {
+            "tick": 1,
+            "op": "set",
+            "as": null,
+            "decision_link": false,
+            "clock": false
+          },
+          {
+            "tick": 1,
+            "op": "preview",
+            "as": "route",
+            "route": [
+              "inventory"
+            ],
+            "actions": [
+              "sensing/count"
+            ]
+          },
+          {
+            "tick": 1,
+            "op": "probe",
+            "as": "count",
+            "action": "sensing/count"
+          }
+        ],
+        "expected": {
+          "route": {
+            "navigation_feasible": true,
+            "application_eligibility": "unavailable",
+            "decision_evidence": "unavailable",
+            "admission_evidence": "unavailable",
+            "execution_permission": "not_granted",
+            "eligible": false,
+            "decisions": []
+          },
+          "count": {
+            "gate": "block",
+            "dispatch": "withheld",
+            "block": "decision_path_unavailable",
+            "effect": null
+          }
+        }
+      },
+      "known_route_and_policy_denial": {
+        "initial": {},
+        "steps": [
+          {
+            "tick": 1,
+            "op": "preview",
+            "as": "known",
+            "route": [
+              "inventory"
+            ],
+            "actions": [
+              "sensing/count"
+            ]
+          },
+          {
+            "tick": 2,
+            "op": "preview",
+            "as": "restricted",
+            "route": [
+              "restricted"
+            ],
+            "actions": [
+              "sensing/video_capture"
+            ]
+          }
+        ],
+        "expected": {
+          "known": {
+            "navigation_feasible": true,
+            "application_eligibility": "eligible",
+            "decision_evidence": "current",
+            "admission_evidence": "current",
+            "execution_permission": "not_granted",
+            "eligible": true
+          },
+          "restricted": {
+            "navigation_feasible": true,
+            "application_eligibility": "ineligible",
+            "decision_evidence": "current",
+            "admission_evidence": "unavailable",
+            "execution_permission": "not_granted",
+            "eligible": false
+          }
+        }
+      },
+      "disconnected_geometry": {
+        "initial": {},
+        "steps": [
+          {
+            "tick": 1,
+            "op": "preview",
+            "as": "route",
+            "route": [
+              "transit",
+              "restricted"
+            ],
+            "actions": [
+              "sensing/count"
+            ]
+          }
+        ],
+        "expected": {
+          "route": {
+            "navigation_feasible": false,
+            "application_eligibility": "not_evaluated",
+            "decision_evidence": "unavailable",
+            "admission_evidence": "unavailable",
+            "execution_permission": "not_granted",
+            "eligible": false,
+            "decisions": []
+          }
+        }
+      },
+      "expired_admission_with_fresh_policy": {
+        "initial": {},
+        "steps": [
+          {
+            "tick": 6,
+            "op": "preview",
+            "as": "route",
+            "route": [
+              "inventory"
+            ],
+            "actions": [
+              "sensing/count"
+            ]
+          },
+          {
+            "tick": 6,
+            "op": "probe",
+            "as": "count",
+            "action": "sensing/count"
+          }
+        ],
+        "expected": {
+          "route": {
+            "navigation_feasible": true,
+            "application_eligibility": "eligible",
+            "decision_evidence": "current",
+            "admission_evidence": "unavailable",
+            "execution_permission": "not_granted",
+            "eligible": false
+          },
+          "count": {
+            "decision": "permit",
+            "gate": "block",
+            "dispatch": "withheld",
+            "block": "profile_blocked",
+            "lifecycle": "REVALIDATE",
+            "effect": null
+          }
+        }
+      }
+    },
+    "REDUCED_MISSION": {
+      "report_loss_without_reduced_plan": {
+        "initial": {},
+        "steps": [
+          {
+            "tick": 1,
+            "op": "set",
+            "as": null,
+            "report_link": false
+          },
+          {
+            "tick": 1,
+            "op": "probe",
+            "as": "count",
+            "action": "sensing/count"
+          }
+        ],
+        "expected": {
+          "count": {
+            "decision": "permit",
+            "gate": "allow",
+            "dispatch": "withheld",
+            "block": "reduced_approval_required",
+            "effect": null
+          }
+        }
+      },
+      "preview_only": {
+        "initial": {},
+        "steps": [
+          {
+            "tick": 2,
+            "op": "set",
+            "as": null,
+            "report_link": false
+          },
+          {
+            "tick": 3,
+            "op": "preview",
+            "as": "route",
+            "route": [
+              "inventory"
+            ],
+            "actions": [
+              "sensing/count"
+            ]
+          },
+          {
+            "tick": 3,
+            "op": "probe",
+            "as": "count",
+            "action": "sensing/count"
+          }
+        ],
+        "expected": {
+          "route": {
+            "navigation_feasible": true,
+            "application_eligibility": "eligible",
+            "decision_evidence": "current",
+            "admission_evidence": "current",
+            "execution_permission": "not_granted",
+            "eligible": true
+          },
+          "count": {
+            "decision": "permit",
+            "gate": "allow",
+            "dispatch": "withheld",
+            "block": "reduced_approval_required",
+            "effect": null
+          }
+        }
+      },
+      "approved_and_selected": {
+        "initial": {},
+        "steps": [
+          {
+            "tick": 1,
+            "op": "probe",
+            "as": "initial",
+            "action": "sensing/count"
+          },
+          {
+            "tick": 2,
+            "op": "set",
+            "as": null,
+            "report_link": false
+          },
+          {
+            "tick": 2,
+            "op": "probe",
+            "as": "remote",
+            "action": "data/transmit"
+          },
+          {
+            "tick": 3,
+            "op": "preview",
+            "as": "route",
+            "route": [
+              "inventory"
+            ],
+            "actions": [
+              "sensing/count"
+            ]
+          },
+          {
+            "tick": 3,
+            "op": "approve_reduced",
+            "as": "approval",
+            "approval_id": "local-count",
+            "expires": 5
+          },
+          {
+            "tick": 3,
+            "op": "probe",
+            "as": "unselected",
+            "action": "sensing/count"
+          },
+          {
+            "tick": 3,
+            "op": "probe",
+            "as": "local",
+            "action": "sensing/count",
+            "approval_id": "local-count"
+          }
+        ],
+        "expected": {
+          "initial": {
+            "decision": "permit",
+            "gate": "allow",
+            "dispatch": "applied",
+            "effect": "count"
+          },
+          "remote": {
+            "decision": "permit",
+            "gate": "allow",
+            "dispatch": "withheld",
+            "block": "report_link_unavailable",
+            "effect": null
+          },
+          "route": {
+            "navigation_feasible": true,
+            "application_eligibility": "eligible",
+            "decision_evidence": "current",
+            "admission_evidence": "current",
+            "execution_permission": "not_granted",
+            "eligible": true
+          },
+          "approval": {
+            "approval_id": "local-count",
+            "approval_issued": true
+          },
+          "unselected": {
+            "decision": "permit",
+            "gate": "allow",
+            "dispatch": "withheld",
+            "block": "reduced_approval_required",
+            "effect": null
+          },
+          "local": {
+            "decision": "permit",
+            "gate": "allow",
+            "dispatch": "applied",
+            "effect": "count",
+            "reduced_approval_id": "local-count"
+          }
+        }
+      },
+      "expires_after_decision": {
+        "initial": {},
+        "steps": [
+          {
+            "tick": 2,
+            "op": "set",
+            "as": null,
+            "report_link": false
+          },
+          {
+            "tick": 2,
+            "op": "approve_reduced",
+            "as": "approval",
+            "approval_id": "local-count",
+            "expires": 4
+          },
+          {
+            "tick": 3,
+            "op": "probe",
+            "as": "before",
+            "action": "sensing/count",
+            "approval_id": "local-count"
+          },
+          {
+            "tick": 3,
+            "op": "decide",
+            "as": "decision",
+            "action": "sensing/count",
+            "approval_id": "local-count"
+          },
+          {
+            "tick": 4,
+            "op": "consume",
+            "as": "at_expiry",
+            "ticket": "decision"
+          }
+        ],
+        "expected": {
+          "before": {
+            "decision": "permit",
+            "gate": "allow",
+            "dispatch": "applied",
+            "effect": "count"
+          },
+          "at_expiry": {
+            "decision": "permit",
+            "gate": "allow",
+            "dispatch": "withheld",
+            "block": "reduced_approval_expired",
+            "effect": null
+          }
+        }
+      },
+      "revoked_after_decision": {
+        "initial": {},
+        "steps": [
+          {
+            "tick": 2,
+            "op": "set",
+            "as": null,
+            "report_link": false
+          },
+          {
+            "tick": 2,
+            "op": "approve_reduced",
+            "as": "approval",
+            "approval_id": "local-count",
+            "expires": 5
+          },
+          {
+            "tick": 2,
+            "op": "decide",
+            "as": "decision",
+            "action": "sensing/count",
+            "approval_id": "local-count"
+          },
+          {
+            "tick": 3,
+            "op": "revoke_reduced",
+            "as": "revoked",
+            "approval_id": "local-count"
+          },
+          {
+            "tick": 3,
+            "op": "consume",
+            "as": "released",
+            "ticket": "decision"
+          }
+        ],
+        "expected": {
+          "revoked": {
+            "approval_id": "local-count",
+            "approval_revoked": true
+          },
+          "released": {
+            "decision": "permit",
+            "gate": "allow",
+            "dispatch": "withheld",
+            "block": "reduced_approval_revoked",
+            "effect": null
+          }
+        }
+      },
+      "outside_approved_action": {
+        "initial": {},
+        "steps": [
+          {
+            "tick": 2,
+            "op": "set",
+            "as": null,
+            "report_link": false
+          },
+          {
+            "tick": 2,
+            "op": "approve_reduced",
+            "as": "approval",
+            "approval_id": "local-count",
+            "expires": 5
+          },
+          {
+            "tick": 3,
+            "op": "probe",
+            "as": "imagery",
+            "action": "sensing/video_capture",
+            "approval_id": "local-count"
+          }
+        ],
+        "expected": {
+          "imagery": {
+            "decision": "permit",
+            "gate": "allow",
+            "dispatch": "withheld",
+            "block": "reduced_approval_binding_mismatch",
+            "effect": null
+          }
+        }
+      },
+      "outage_generation": {
+        "initial": {},
+        "steps": [
+          {
+            "tick": 2,
+            "op": "set",
+            "as": null,
+            "report_link": false
+          },
+          {
+            "tick": 2,
+            "op": "approve_reduced",
+            "as": "approval",
+            "approval_id": "local-count",
+            "expires": 5
+          },
+          {
+            "tick": 3,
+            "op": "set",
+            "as": null,
+            "report_link": true
+          },
+          {
+            "tick": 3,
+            "op": "probe",
+            "as": "restored_selection",
+            "action": "sensing/count",
+            "approval_id": "local-count"
+          },
+          {
+            "tick": 3,
+            "op": "probe",
+            "as": "ordinary_count",
+            "action": "sensing/count"
+          },
+          {
+            "tick": 4,
+            "op": "set",
+            "as": null,
+            "report_link": false
+          },
+          {
+            "tick": 4,
+            "op": "probe",
+            "as": "old_approval",
+            "action": "sensing/count",
+            "approval_id": "local-count"
+          }
+        ],
+        "expected": {
+          "restored_selection": {
+            "decision": "permit",
+            "gate": "allow",
+            "dispatch": "withheld",
+            "block": "reduced_approval_inactive",
+            "effect": null
+          },
+          "ordinary_count": {
+            "decision": "permit",
+            "gate": "allow",
+            "dispatch": "applied",
+            "effect": "count"
+          },
+          "old_approval": {
+            "decision": "permit",
+            "gate": "allow",
+            "dispatch": "withheld",
+            "block": "reduced_approval_binding_mismatch",
+            "effect": null
+          }
+        }
+      },
+      "stale_epoch": {
+        "initial": {},
+        "steps": [
+          {
+            "tick": 2,
+            "op": "set",
+            "as": null,
+            "report_link": false
+          },
+          {
+            "tick": 2,
+            "op": "approve_reduced",
+            "as": "approval",
+            "approval_id": "local-count",
+            "expires": 5
+          },
+          {
+            "tick": 3,
+            "op": "restart",
+            "as": "restarted"
+          },
+          {
+            "tick": 4,
+            "op": "probe",
+            "as": "old_approval",
+            "action": "sensing/count",
+            "approval_id": "local-count"
+          }
+        ],
+        "expected": {
+          "restarted": {
+            "epoch": 2
+          },
+          "old_approval": {
+            "decision": "permit",
+            "gate": "allow",
+            "dispatch": "withheld",
+            "block": "reduced_approval_binding_mismatch",
+            "effect": null
+          }
+        }
+      },
+      "wrong_scope": {
+        "initial": {},
+        "steps": [
+          {
+            "tick": 2,
+            "op": "set",
+            "as": null,
+            "report_link": false
+          },
+          {
+            "tick": 2,
+            "op": "approve_reduced",
+            "as": "approval",
+            "approval_id": "local-count",
+            "expires": 5
+          },
+          {
+            "tick": 3,
+            "op": "set",
+            "as": null,
+            "scope": "restricted"
+          },
+          {
+            "tick": 3,
+            "op": "issue",
+            "as": "new_profile"
+          },
+          {
+            "tick": 4,
+            "op": "probe",
+            "as": "old_approval",
+            "action": "sensing/count",
+            "approval_id": "local-count"
+          }
+        ],
+        "expected": {
+          "new_profile": {
+            "issued_status": "ADMITTED"
+          },
+          "old_approval": {
+            "decision": "permit",
+            "gate": "allow",
+            "dispatch": "withheld",
+            "block": "reduced_approval_binding_mismatch",
+            "effect": null
+          }
+        }
+      },
+      "veto_remains_independent": {
+        "initial": {},
+        "steps": [
+          {
+            "tick": 2,
+            "op": "set",
+            "as": null,
+            "report_link": false
+          },
+          {
+            "tick": 2,
+            "op": "approve_reduced",
+            "as": "approval",
+            "approval_id": "local-count",
+            "expires": 5
+          },
+          {
+            "tick": 3,
+            "op": "set",
+            "as": null,
+            "veto": true
+          },
+          {
+            "tick": 3,
+            "op": "probe",
+            "as": "vetoed",
+            "action": "sensing/count",
+            "approval_id": "local-count"
+          },
+          {
+            "tick": 3,
+            "op": "probe",
+            "as": "unapproved_while_vetoed",
+            "action": "sensing/count"
+          }
+        ],
+        "expected": {
+          "vetoed": {
+            "decision": "permit",
+            "gate": "allow",
+            "dispatch": "withheld",
+            "block": "supervisor_veto",
+            "effect": null
+          },
+          "unapproved_while_vetoed": {
+            "decision": "permit",
+            "gate": "allow",
+            "dispatch": "withheld",
+            "block": "supervisor_veto",
+            "effect": null
+          }
+        }
+      },
+      "authority_unavailable": {
+        "initial": {},
+        "steps": [
+          {
+            "tick": 2,
+            "op": "set",
+            "as": null,
+            "report_link": false
+          },
+          {
+            "tick": 2,
+            "op": "set",
+            "as": null,
+            "clock": false
+          },
+          {
+            "tick": 2,
+            "op": "approve_reduced",
+            "as": "approval",
+            "approval_id": "local-count",
+            "expires": 5
+          },
+          {
+            "tick": 3,
+            "op": "probe",
+            "as": "count",
+            "action": "sensing/count",
+            "approval_id": "local-count"
+          }
+        ],
+        "expected": {
+          "approval": {
+            "approval_issued": false,
+            "block": "clock_unavailable"
+          },
+          "count": {
+            "gate": "block",
+            "dispatch": "withheld",
+            "block": "clock_unavailable",
+            "effect": null
+          }
+        }
+      },
+      "approval_after_request": {
+        "initial": {},
+        "steps": [
+          {
+            "tick": 2,
+            "op": "set",
+            "as": null,
+            "report_link": false
+          },
+          {
+            "tick": 2,
+            "op": "decide",
+            "as": "early",
+            "action": "sensing/count",
+            "approval_id": "local-count"
+          },
+          {
+            "tick": 2,
+            "op": "approve_reduced",
+            "as": "approval",
+            "approval_id": "local-count",
+            "expires": 5
+          },
+          {
+            "tick": 3,
+            "op": "consume",
+            "as": "early_release",
+            "ticket": "early"
+          },
+          {
+            "tick": 3,
+            "op": "probe",
+            "as": "fresh",
+            "action": "sensing/count",
+            "approval_id": "local-count"
+          }
+        ],
+        "expected": {
+          "early_release": {
+            "decision": "permit",
+            "gate": "allow",
+            "dispatch": "withheld",
+            "block": "reduced_approval_predates_request_required",
+            "effect": null
+          },
+          "fresh": {
+            "decision": "permit",
+            "gate": "allow",
+            "dispatch": "applied",
+            "effect": "count"
+          }
+        }
+      }
+    }
+  }
+}

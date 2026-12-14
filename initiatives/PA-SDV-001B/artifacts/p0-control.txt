@@ -1,0 +1,9 @@
+1 valid ADMITTED envelope + VALID lifecycle: RELIABLE_ADMITTED (may_rely=true, stage=complete, reasons=none)
+2 valid DEGRADED envelope + VALID lifecycle + complete acknowledgement: RELIABLE_DEGRADED (may_rely=true, stage=complete, reasons=none)
+  Restrictions: movement.max_speed<=0.5@corridor; recording_disabled@restricted_zone
+3 envelope expiry: BLOCKED (may_rely=false, stage=envelope, reasons=envelope_expired)
+4 material subject capability change: BLOCKED (may_rely=false, stage=lifecycle, reasons=profile_capability_changed)
+5 missing restriction acknowledgement: BLOCKED (may_rely=false, stage=restriction_acknowledgement, reasons=restriction_acknowledgement_missing)
+  Restrictions: movement.max_speed<=0.5@corridor; recording_disabled@restricted_zone
+6 tampered profile after signing: BLOCKED (may_rely=false, stage=envelope, reasons=signed_payload_digest_mismatch)
+7 signed DENIED profile: BLOCKED (may_rely=false, stage=admission_status, reasons=profile_denied)

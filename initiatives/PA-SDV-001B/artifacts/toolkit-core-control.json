@@ -1,0 +1,120 @@
+{
+  "suite_version": "0.1.0",
+  "upstream_commit": "4eb3aa9687211ba59921940d4a2ea097b6ff92b6",
+  "suite_sha256": "9cbace8695aa90d5272dce481a32eebe181a660b6da174404780dcc6a77323f0",
+  "implementation": "Archived SPP reference results",
+  "scope": "offline evaluator subset; not certification",
+  "total": 18,
+  "passed": 18,
+  "failed": 0,
+  "results": [
+    {
+      "id": "inheritance",
+      "section": "4.3-7",
+      "status": "pass",
+      "errors": []
+    },
+    {
+      "id": "nearest-deny",
+      "section": "4.7",
+      "status": "pass",
+      "errors": []
+    },
+    {
+      "id": "wildcard",
+      "section": "3.3,4.5",
+      "status": "pass",
+      "errors": []
+    },
+    {
+      "id": "conditional-missing",
+      "section": "4.8",
+      "status": "pass",
+      "errors": []
+    },
+    {
+      "id": "conditional-partial",
+      "section": "4.8",
+      "status": "pass",
+      "errors": []
+    },
+    {
+      "id": "conditional-satisfied",
+      "section": "4.8",
+      "status": "pass",
+      "errors": []
+    },
+    {
+      "id": "obligation-preserved",
+      "section": "3.6",
+      "status": "pass",
+      "errors": []
+    },
+    {
+      "id": "unrelated-inheritance",
+      "section": "4.7",
+      "status": "pass",
+      "errors": []
+    },
+    {
+      "id": "default-deny",
+      "section": "4.9",
+      "status": "pass",
+      "errors": []
+    },
+    {
+      "id": "document-order",
+      "section": "4.6",
+      "status": "pass",
+      "errors": []
+    },
+    {
+      "id": "context-fallback",
+      "section": "4.4",
+      "status": "pass",
+      "errors": []
+    },
+    {
+      "id": "actor-type",
+      "section": "3.1,4.4",
+      "status": "pass",
+      "errors": []
+    },
+    {
+      "id": "actor-attributes",
+      "section": "3.1,4.4",
+      "status": "pass",
+      "errors": []
+    },
+    {
+      "id": "opaque-space-id",
+      "section": "3.2",
+      "status": "pass",
+      "errors": []
+    },
+    {
+      "id": "unknown-space",
+      "section": "4.2",
+      "status": "pass",
+      "errors": []
+    },
+    {
+      "id": "unsupported-version",
+      "section": "7",
+      "status": "pass",
+      "errors": []
+    },
+    {
+      "id": "wildcard-request",
+      "section": "3.3",
+      "status": "pass",
+      "errors": []
+    },
+    {
+      "id": "cyclic-policy",
+      "section": "3.2",
+      "status": "pass",
+      "errors": []
+    }
+  ]
+}

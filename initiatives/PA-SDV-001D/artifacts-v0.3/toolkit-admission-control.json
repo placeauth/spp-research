@@ -1,0 +1,442 @@
+[
+  {
+    "case": "C00",
+    "accepted": true,
+    "expected": true,
+    "environment_ok": true,
+    "detail": {
+      "environment": {
+        "python": {
+          "external": "3.11.18 (main, Oct 26 2026, 02:48:29) [GCC 15.2.0]",
+          "independent": "3.11.9 (tags/v3.11.9:de54cf5, Apr  2 2024, 10:12:12) [MSC v.1938 64 bit (AMD64)]",
+          "match": false
+        },
+        "dependencies": {
+          "external": {
+            "PyYAML": "6.0.2",
+            "jsonschema": "4.23.0",
+            "referencing": "0.35.1"
+          },
+          "independent": {
+            "PyYAML": "6.0.2",
+            "jsonschema": "4.23.0",
+            "referencing": "0.35.1"
+          },
+          "match": true
+        },
+        "platform": {
+          "external": null,
+          "independent": null,
+          "match": null
+        }
+      },
+      "external": {
+        "admitted": true,
+        "errors": []
+      },
+      "independent": {
+        "admitted": true,
+        "errors": []
+      },
+      "admitted": true
+    }
+  },
+  {
+    "case": "C01",
+    "accepted": false,
+    "expected": false,
+    "environment_ok": true,
+    "detail": {
+      "environment": {
+        "python": {
+          "external": "3.11.18 (main, Oct 26 2026, 02:48:29) [GCC 15.2.0]",
+          "independent": "3.11.9 (tags/v3.11.9:de54cf5, Apr  2 2024, 10:12:12) [MSC v.1938 64 bit (AMD64)]",
+          "match": false
+        },
+        "dependencies": {
+          "external": {
+            "PyYAML": "6.0.2",
+            "jsonschema": "4.23.0",
+            "referencing": "0.35.1"
+          },
+          "independent": {
+            "PyYAML": "6.0.2",
+            "jsonschema": "4.23.0",
+            "referencing": "0.35.1"
+          },
+          "match": true
+        },
+        "platform": {
+          "external": null,
+          "independent": null,
+          "match": null
+        }
+      },
+      "external": {
+        "admitted": false,
+        "errors": [
+          "revision mismatch: toolkit"
+        ]
+      },
+      "independent": {
+        "admitted": false,
+        "errors": [
+          "revision mismatch: toolkit"
+        ]
+      },
+      "admitted": false
+    }
+  },
+  {
+    "case": "C02",
+    "accepted": false,
+    "expected": false,
+    "environment_ok": true,
+    "detail": {
+      "environment": {
+        "python": {
+          "external": "3.11.18 (main, Oct 26 2026, 02:48:29) [GCC 15.2.0]",
+          "independent": "3.11.9 (tags/v3.11.9:de54cf5, Apr  2 2024, 10:12:12) [MSC v.1938 64 bit (AMD64)]",
+          "match": false
+        },
+        "dependencies": {
+          "external": {
+            "PyYAML": "6.0.2",
+            "jsonschema": "4.23.0",
+            "referencing": "0.35.1"
+          },
+          "independent": {
+            "PyYAML": "6.0.2",
+            "jsonschema": "4.23.0",
+            "referencing": "0.35.1"
+          },
+          "match": true
+        },
+        "platform": {
+          "external": null,
+          "independent": null,
+          "match": null
+        }
+      },
+      "external": {
+        "admitted": false,
+        "errors": [
+          "baseline: case identity mismatch"
+        ]
+      },
+      "independent": {
+        "admitted": false,
+        "errors": [
+          "baseline: case identity mismatch"
+        ]
+      },
+      "admitted": false
+    }
+  },
+  {
+    "case": "C03",
+    "accepted": false,
+    "expected": false,
+    "environment_ok": true,
+    "detail": {
+      "environment": {
+        "python": {
+          "external": "3.11.18 (main, Oct 26 2026, 02:48:29) [GCC 15.2.0]",
+          "independent": "3.11.9 (tags/v3.11.9:de54cf5, Apr  2 2024, 10:12:12) [MSC v.1938 64 bit (AMD64)]",
+          "match": false
+        },
+        "dependencies": {
+          "external": {
+            "PyYAML": "6.0.2",
+            "jsonschema": "4.23.0",
+            "referencing": "0.35.1"
+          },
+          "independent": {
+            "PyYAML": "6.0.2",
+            "jsonschema": "4.23.0",
+            "referencing": "0.35.1"
+          },
+          "match": true
+        },
+        "platform": {
+          "external": null,
+          "independent": null,
+          "match": null
+        }
+      },
+      "external": {
+        "admitted": true,
+        "errors": []
+      },
+      "independent": {
+        "admitted": false,
+        "errors": [
+          "baseline/nearest-deny: duplicate UUID"
+        ]
+      },
+      "admitted": false
+    }
+  },
+  {
+    "case": "C04",
+    "accepted": false,
+    "expected": false,
+    "environment_ok": true,
+    "detail": {
+      "environment": {
+        "python": {
+          "external": "3.11.18 (main, Oct 26 2026, 02:48:29) [GCC 15.2.0]",
+          "independent": "3.11.9 (tags/v3.11.9:de54cf5, Apr  2 2024, 10:12:12) [MSC v.1938 64 bit (AMD64)]",
+          "match": false
+        },
+        "dependencies": {
+          "external": {
+            "PyYAML": "6.0.2",
+            "jsonschema": "4.23.0",
+            "referencing": "0.35.1"
+          },
+          "independent": {
+            "PyYAML": "6.0.2",
+            "jsonschema": "4.23.0",
+            "referencing": "0.35.1"
+          },
+          "match": true
+        },
+        "platform": {
+          "external": null,
+          "independent": null,
+          "match": null
+        }
+      },
+      "external": {
+        "admitted": false,
+        "errors": [
+          "baseline/inheritance: invalid generated field"
+        ]
+      },
+      "independent": {
+        "admitted": true,
+        "errors": []
+      },
+      "admitted": false
+    }
+  },
+  {
+    "case": "C05",
+    "accepted": false,
+    "expected": false,
+    "environment_ok": true,
+    "detail": {
+      "environment": {
+        "python": {
+          "external": "3.11.18 (main, Oct 26 2026, 02:48:29) [GCC 15.2.0]",
+          "independent": "3.11.9 (tags/v3.11.9:de54cf5, Apr  2 2024, 10:12:12) [MSC v.1938 64 bit (AMD64)]",
+          "match": false
+        },
+        "dependencies": {
+          "external": {
+            "PyYAML": "6.0.2",
+            "jsonschema": "4.23.0",
+            "referencing": "0.35.1"
+          },
+          "independent": {
+            "PyYAML": "6.0.2",
+            "jsonschema": "4.23.0",
+            "referencing": "0.35.1"
+          },
+          "match": true
+        },
+        "platform": {
+          "external": null,
+          "independent": null,
+          "match": null
+        }
+      },
+      "external": {
+        "admitted": true,
+        "errors": []
+      },
+      "independent": {
+        "admitted": false,
+        "errors": [
+          "baseline/inheritance: invalid generated field"
+        ]
+      },
+      "admitted": false
+    }
+  },
+  {
+    "case": "C06",
+    "accepted": true,
+    "expected": true,
+    "environment_ok": true,
+    "detail": {
+      "environment": {
+        "python": {
+          "external": "3.11.18 (main, Oct 26 2026, 02:48:29) [GCC 15.2.0]",
+          "independent": "3.11.9 (tags/v3.11.9:de54cf5, Apr  2 2024, 10:12:12) [MSC v.1938 64 bit (AMD64)]",
+          "match": false
+        },
+        "dependencies": {
+          "external": {
+            "PyYAML": "6.0.2",
+            "jsonschema": "4.23.0",
+            "referencing": "0.35.1"
+          },
+          "independent": {
+            "PyYAML": "6.0.2",
+            "jsonschema": "0.0.0",
+            "referencing": "0.35.1"
+          },
+          "match": false
+        },
+        "platform": {
+          "external": null,
+          "independent": null,
+          "match": null
+        }
+      },
+      "external": {
+        "admitted": true,
+        "errors": []
+      },
+      "independent": {
+        "admitted": true,
+        "errors": []
+      },
+      "admitted": true
+    }
+  },
+  {
+    "case": "C07",
+    "accepted": false,
+    "expected": false,
+    "environment_ok": true,
+    "detail": {
+      "environment": {
+        "python": {
+          "external": "3.11.18 (main, Oct 26 2026, 02:48:29) [GCC 15.2.0]",
+          "independent": "3.11.9 (tags/v3.11.9:de54cf5, Apr  2 2024, 10:12:12) [MSC v.1938 64 bit (AMD64)]",
+          "match": false
+        },
+        "dependencies": {
+          "external": {
+            "PyYAML": "6.0.2",
+            "jsonschema": "4.23.0",
+            "referencing": "0.35.1"
+          },
+          "independent": {
+            "PyYAML": "6.0.2",
+            "jsonschema": "4.23.0",
+            "referencing": "0.35.1"
+          },
+          "match": true
+        },
+        "platform": {
+          "external": null,
+          "independent": null,
+          "match": null
+        }
+      },
+      "external": {
+        "admitted": false,
+        "errors": [
+          "invalid evidence: ValueError"
+        ]
+      },
+      "independent": {
+        "admitted": true,
+        "errors": []
+      },
+      "admitted": false
+    }
+  },
+  {
+    "case": "C08",
+    "accepted": false,
+    "expected": false,
+    "environment_ok": true,
+    "detail": {
+      "environment": {
+        "python": {
+          "external": "3.11.18 (main, Oct 26 2026, 02:48:29) [GCC 15.2.0]",
+          "independent": "3.11.9 (tags/v3.11.9:de54cf5, Apr  2 2024, 10:12:12) [MSC v.1938 64 bit (AMD64)]",
+          "match": false
+        },
+        "dependencies": {
+          "external": {
+            "PyYAML": "6.0.2",
+            "jsonschema": "4.23.0",
+            "referencing": "0.35.1"
+          },
+          "independent": {
+            "PyYAML": "6.0.2",
+            "jsonschema": "4.23.0",
+            "referencing": "0.35.1"
+          },
+          "match": true
+        },
+        "platform": {
+          "external": null,
+          "independent": null,
+          "match": null
+        }
+      },
+      "external": {
+        "admitted": false,
+        "errors": [
+          "baseline/nearest-deny: unexpected rejection"
+        ]
+      },
+      "independent": {
+        "admitted": true,
+        "errors": []
+      },
+      "admitted": false
+    }
+  },
+  {
+    "case": "C09",
+    "accepted": false,
+    "expected": false,
+    "environment_ok": true,
+    "detail": {
+      "environment": {
+        "python": {
+          "external": "3.11.18 (main, Oct 26 2026, 02:48:29) [GCC 15.2.0]",
+          "independent": "3.11.9 (tags/v3.11.9:de54cf5, Apr  2 2024, 10:12:12) [MSC v.1938 64 bit (AMD64)]",
+          "match": false
+        },
+        "dependencies": {
+          "external": {
+            "PyYAML": "6.0.2",
+            "jsonschema": "4.23.0",
+            "referencing": "0.35.1"
+          },
+          "independent": {
+            "PyYAML": "6.0.2",
+            "jsonschema": "4.23.0",
+            "referencing": "0.35.1"
+          },
+          "match": true
+        },
+        "platform": {
+          "external": null,
+          "independent": null,
+          "match": null
+        }
+      },
+      "external": {
+        "admitted": true,
+        "errors": []
+      },
+      "independent": {
+        "admitted": false,
+        "errors": [
+          "baseline/unknown-space: expected explicit rejection"
+        ]
+      },
+      "admitted": false
+    }
+  }
+]
