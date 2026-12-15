@@ -1,0 +1,26 @@
+{
+  "baseline": "7ff9d06f182ad1ed3fb1245e447b74e4eef98449",
+  "frozen_sha256": {
+    "contract.md": "54ec21a414a235ec86fde7236b239fc34e1327e82d96acecc69f0b0e975a3295",
+    "fixture-trust.json": "8624bcb846297c56b9c1d0cae18aa03492293c4f6e07a3ae03e29337d63c98e9",
+    "frozen-fixtures.json": "4b9b77097da9608f952c06de6cb4c09be7feb5e97841c71cabd65ecfc60981e6"
+  },
+  "jcs_reference_informational": "f30c1ccc2c557705cd0f8c775db050c4a43cc814",
+  "runtime": {
+    "architecture": "x86_64",
+    "cryptography": "50.0.0",
+    "jsonschema": "4.26.0",
+    "node": "v24.22.3",
+    "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+    "system": "Linux"
+  },
+  "schema": "pa-sdv-exp002-fixtures/1",
+  "source_sha256": {
+    "consumer_js.mjs": "ee27e457d4f1aab82320c2f667ffb323b6125ab5adb6ab3ed181bec00fbde679",
+    "consumer_py.py": "38b12eb6ae79829d744f4f420a358927c66c4938694aee00f8ba3c5123c172ec",
+    "producer_js.mjs": "97a007a1dd3dda6cf8368880375a4ea0f5f236a3f4f6625b563fa869fff63df7",
+    "producer_py.py": "c14fe24665e99295266d5440870901b66d44b5652981ee81477cbd2ba5e163db",
+    "run_exp002.py": "3b3063a9a114e5766a76e0fa574ec0db1d36e946b5f187aae19110c600c8f96f"
+  },
+  "spp_reference": "b0908af62d842ae7155356553e371573c1e89197"
+}

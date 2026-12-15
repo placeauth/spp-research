@@ -1,0 +1,2223 @@
+{
+  "schema": "pa-sdv-exp002-fixtures/1",
+  "base": {
+    "actor": "robot-α",
+    "mission": "inventory.alpha",
+    "scope": "inventory",
+    "action": "sensing/count",
+    "epoch": 1,
+    "rev": 1,
+    "now": 10,
+    "transport": true,
+    "clock": true,
+    "grants": [
+      "report"
+    ],
+    "obligations": [
+      "count-only"
+    ],
+    "report_link": true,
+    "outage": 1,
+    "revoked": [],
+    "disabled_roles": [],
+    "deps": {
+      "cb": "count-build-1",
+      "cc": "count-config-1",
+      "cs": "count-state-1",
+      "ib": "image-build-1",
+      "ic": "image-config-1",
+      "is": "image-state-1",
+      "sh": "shared-1"
+    }
+  },
+  "rules": {
+    "root": "yard",
+    "scopes": {
+      "yard": null,
+      "inventory": "yard",
+      "transit": "yard",
+      "restricted": "yard"
+    },
+    "defaults": [
+      {
+        "action": "sensing/count",
+        "effect": "permit"
+      },
+      {
+        "action": "sensing/video_capture",
+        "effect": "permit"
+      },
+      {
+        "action": "data/transmit",
+        "effect": "conditional",
+        "grant": "report",
+        "obligation": "count-only"
+      }
+    ],
+    "groups": [
+      {
+        "scopes": [
+          "yard",
+          "inventory",
+          "transit"
+        ],
+        "overrides": []
+      },
+      {
+        "scopes": [
+          "restricted"
+        ],
+        "overrides": [
+          {
+            "action": "sensing/video_capture",
+            "effect": "deny"
+          }
+        ]
+      }
+    ]
+  },
+  "requirements": [
+    {
+      "id": "count",
+      "test": "count-test",
+      "ver": 1,
+      "min": 5,
+      "deps": [
+        "cb",
+        "cc",
+        "cs",
+        "sh"
+      ]
+    },
+    {
+      "id": "image",
+      "test": "image-test",
+      "ver": 1,
+      "min": 5,
+      "deps": [
+        "ib",
+        "ic",
+        "is",
+        "sh"
+      ]
+    },
+    {
+      "id": "report",
+      "test": "report-test",
+      "ver": 1,
+      "min": 5,
+      "deps": [
+        "sh"
+      ]
+    }
+  ],
+  "old_qualified_scopes": {
+    "count": [
+      "inventory"
+    ],
+    "image": [
+      "inventory",
+      "transit",
+      "restricted"
+    ],
+    "report": [
+      "inventory",
+      "transit",
+      "restricted"
+    ]
+  },
+  "cases": {
+    "wire": {
+      "nominal_v10": {
+        "facts": {},
+        "expected": {
+          "selective": {
+            "stage": "ready",
+            "reason": null,
+            "action": "permit",
+            "invalidated": [],
+            "release": "granted",
+            "release_reason": null,
+            "effect": "applied",
+            "retained": [
+              "count",
+              "image",
+              "report"
+            ],
+            "requested": [],
+            "checks": {}
+          },
+          "full": {
+            "stage": "ready",
+            "reason": null,
+            "action": "permit",
+            "invalidated": [],
+            "release": "granted",
+            "release_reason": null,
+            "effect": "applied",
+            "retained": [],
+            "requested": [
+              "count",
+              "image",
+              "report"
+            ],
+            "checks": {}
+          }
+        }
+      },
+      "v11_unicode_optional": {
+        "facts": {
+          "policy": {
+            "v": "1.1",
+            "extensions": {
+              "label": "Ångström"
+            }
+          }
+        },
+        "expected": {
+          "selective": {
+            "stage": "ready",
+            "reason": null,
+            "action": "permit",
+            "invalidated": [],
+            "release": "granted",
+            "release_reason": null,
+            "effect": "applied",
+            "retained": [
+              "count",
+              "image",
+              "report"
+            ],
+            "requested": [],
+            "checks": {}
+          },
+          "full": {
+            "stage": "ready",
+            "reason": null,
+            "action": "permit",
+            "invalidated": [],
+            "release": "granted",
+            "release_reason": null,
+            "effect": "applied",
+            "retained": [],
+            "requested": [
+              "count",
+              "image",
+              "report"
+            ],
+            "checks": {}
+          }
+        }
+      },
+      "v10_extension_rejected": {
+        "facts": {
+          "policy": {
+            "extensions": {
+              "label": "Ångström"
+            }
+          }
+        },
+        "expected": {
+          "selective": {
+            "stage": "artifact",
+            "reason": "unsupported_extension",
+            "action": null,
+            "retained": [],
+            "invalidated": [],
+            "requested": [],
+            "release": "blocked",
+            "release_reason": "unsupported_extension",
+            "effect": "withheld"
+          },
+          "full": {
+            "stage": "artifact",
+            "reason": "unsupported_extension",
+            "action": null,
+            "retained": [],
+            "invalidated": [],
+            "requested": [],
+            "release": "blocked",
+            "release_reason": "unsupported_extension",
+            "effect": "withheld"
+          }
+        }
+      },
+      "v11_unknown_optional": {
+        "facts": {
+          "policy": {
+            "v": "1.1",
+            "extensions": {
+              "extra": "opaque"
+            }
+          }
+        },
+        "expected": {
+          "selective": {
+            "stage": "artifact",
+            "reason": "unsupported_extension",
+            "action": null,
+            "retained": [],
+            "invalidated": [],
+            "requested": [],
+            "release": "blocked",
+            "release_reason": "unsupported_extension",
+            "effect": "withheld"
+          },
+          "full": {
+            "stage": "artifact",
+            "reason": "unsupported_extension",
+            "action": null,
+            "retained": [],
+            "invalidated": [],
+            "requested": [],
+            "release": "blocked",
+            "release_reason": "unsupported_extension",
+            "effect": "withheld"
+          }
+        }
+      },
+      "unknown_version": {
+        "facts": {
+          "policy": {
+            "v": "2.0"
+          }
+        },
+        "expected": {
+          "selective": {
+            "stage": "artifact",
+            "reason": "unsupported_version",
+            "action": null,
+            "retained": [],
+            "invalidated": [],
+            "requested": [],
+            "release": "blocked",
+            "release_reason": "unsupported_version",
+            "effect": "withheld"
+          },
+          "full": {
+            "stage": "artifact",
+            "reason": "unsupported_version",
+            "action": null,
+            "retained": [],
+            "invalidated": [],
+            "requested": [],
+            "release": "blocked",
+            "release_reason": "unsupported_version",
+            "effect": "withheld"
+          }
+        }
+      },
+      "unknown_required_feature": {
+        "facts": {
+          "policy": {
+            "required": [
+              "new-semantics"
+            ]
+          }
+        },
+        "expected": {
+          "selective": {
+            "stage": "artifact",
+            "reason": "unsupported_feature",
+            "action": null,
+            "retained": [],
+            "invalidated": [],
+            "requested": [],
+            "release": "blocked",
+            "release_reason": "unsupported_feature",
+            "effect": "withheld"
+          },
+          "full": {
+            "stage": "artifact",
+            "reason": "unsupported_feature",
+            "action": null,
+            "retained": [],
+            "invalidated": [],
+            "requested": [],
+            "release": "blocked",
+            "release_reason": "unsupported_feature",
+            "effect": "withheld"
+          }
+        }
+      },
+      "wrong_canonical_profile": {
+        "facts": {
+          "policy": {
+            "canon": "foreign/1"
+          }
+        },
+        "expected": {
+          "selective": {
+            "stage": "artifact",
+            "reason": "unsupported_profile",
+            "action": null,
+            "retained": [],
+            "invalidated": [],
+            "requested": [],
+            "release": "blocked",
+            "release_reason": "unsupported_profile",
+            "effect": "withheld"
+          },
+          "full": {
+            "stage": "artifact",
+            "reason": "unsupported_profile",
+            "action": null,
+            "retained": [],
+            "invalidated": [],
+            "requested": [],
+            "release": "blocked",
+            "release_reason": "unsupported_profile",
+            "effect": "withheld"
+          }
+        }
+      },
+      "tampered_policy": {
+        "facts": {
+          "wire": "tamper"
+        },
+        "expected": {
+          "selective": {
+            "stage": "artifact",
+            "reason": "signature",
+            "action": null,
+            "retained": [],
+            "invalidated": [],
+            "requested": [],
+            "release": "blocked",
+            "release_reason": "signature",
+            "effect": "withheld"
+          },
+          "full": {
+            "stage": "artifact",
+            "reason": "signature",
+            "action": null,
+            "retained": [],
+            "invalidated": [],
+            "requested": [],
+            "release": "blocked",
+            "release_reason": "signature",
+            "effect": "withheld"
+          }
+        }
+      },
+      "duplicate_key": {
+        "facts": {
+          "wire": "duplicate"
+        },
+        "expected": {
+          "selective": {
+            "stage": "artifact",
+            "reason": "decode",
+            "action": null,
+            "retained": [],
+            "invalidated": [],
+            "requested": [],
+            "release": "blocked",
+            "release_reason": "decode",
+            "effect": "withheld"
+          },
+          "full": {
+            "stage": "artifact",
+            "reason": "decode",
+            "action": null,
+            "retained": [],
+            "invalidated": [],
+            "requested": [],
+            "release": "blocked",
+            "release_reason": "decode",
+            "effect": "withheld"
+          }
+        }
+      },
+      "malformed_utf8": {
+        "facts": {
+          "wire": "utf8"
+        },
+        "expected": {
+          "selective": {
+            "stage": "artifact",
+            "reason": "decode",
+            "action": null,
+            "retained": [],
+            "invalidated": [],
+            "requested": [],
+            "release": "blocked",
+            "release_reason": "decode",
+            "effect": "withheld"
+          },
+          "full": {
+            "stage": "artifact",
+            "reason": "decode",
+            "action": null,
+            "retained": [],
+            "invalidated": [],
+            "requested": [],
+            "release": "blocked",
+            "release_reason": "decode",
+            "effect": "withheld"
+          }
+        }
+      },
+      "negative_zero": {
+        "facts": {
+          "wire": "negative_zero"
+        },
+        "expected": {
+          "selective": {
+            "stage": "artifact",
+            "reason": "decode",
+            "action": null,
+            "retained": [],
+            "invalidated": [],
+            "requested": [],
+            "release": "blocked",
+            "release_reason": "decode",
+            "effect": "withheld"
+          },
+          "full": {
+            "stage": "artifact",
+            "reason": "decode",
+            "action": null,
+            "retained": [],
+            "invalidated": [],
+            "requested": [],
+            "release": "blocked",
+            "release_reason": "decode",
+            "effect": "withheld"
+          }
+        }
+      },
+      "unsafe_integer": {
+        "facts": {
+          "wire": "unsafe_integer"
+        },
+        "expected": {
+          "selective": {
+            "stage": "artifact",
+            "reason": "decode",
+            "action": null,
+            "retained": [],
+            "invalidated": [],
+            "requested": [],
+            "release": "blocked",
+            "release_reason": "decode",
+            "effect": "withheld"
+          },
+          "full": {
+            "stage": "artifact",
+            "reason": "decode",
+            "action": null,
+            "retained": [],
+            "invalidated": [],
+            "requested": [],
+            "release": "blocked",
+            "release_reason": "decode",
+            "effect": "withheld"
+          }
+        }
+      },
+      "wrong_role": {
+        "facts": {
+          "policy_signer": "evidence"
+        },
+        "expected": {
+          "selective": {
+            "stage": "artifact",
+            "reason": "issuer_role",
+            "action": null,
+            "retained": [],
+            "invalidated": [],
+            "requested": [],
+            "release": "blocked",
+            "release_reason": "issuer_role",
+            "effect": "withheld"
+          },
+          "full": {
+            "stage": "artifact",
+            "reason": "issuer_role",
+            "action": null,
+            "retained": [],
+            "invalidated": [],
+            "requested": [],
+            "release": "blocked",
+            "release_reason": "issuer_role",
+            "effect": "withheld"
+          }
+        }
+      },
+      "disabled_issuer": {
+        "facts": {
+          "context": {
+            "disabled_roles": [
+              "policy"
+            ]
+          }
+        },
+        "expected": {
+          "selective": {
+            "stage": "artifact",
+            "reason": "issuer_disabled",
+            "action": null,
+            "retained": [],
+            "invalidated": [],
+            "requested": [],
+            "release": "blocked",
+            "release_reason": "issuer_disabled",
+            "effect": "withheld"
+          },
+          "full": {
+            "stage": "artifact",
+            "reason": "issuer_disabled",
+            "action": null,
+            "retained": [],
+            "invalidated": [],
+            "requested": [],
+            "release": "blocked",
+            "release_reason": "issuer_disabled",
+            "effect": "withheld"
+          }
+        }
+      }
+    },
+    "authorization": {
+      "restricted_scope_override": {
+        "facts": {
+          "context": {
+            "scope": "restricted",
+            "action": "sensing/video_capture"
+          }
+        },
+        "expected": {
+          "selective": {
+            "stage": "authorization",
+            "reason": "deny",
+            "action": "deny",
+            "retained": [],
+            "invalidated": [],
+            "requested": [],
+            "release": "blocked",
+            "release_reason": "deny",
+            "effect": "withheld"
+          },
+          "full": {
+            "stage": "authorization",
+            "reason": "deny",
+            "action": "deny",
+            "retained": [],
+            "invalidated": [],
+            "requested": [],
+            "release": "blocked",
+            "release_reason": "deny",
+            "effect": "withheld"
+          }
+        }
+      },
+      "default_deny": {
+        "facts": {
+          "context": {
+            "action": "sensing/other"
+          }
+        },
+        "expected": {
+          "selective": {
+            "stage": "authorization",
+            "reason": "deny",
+            "action": "deny",
+            "retained": [],
+            "invalidated": [],
+            "requested": [],
+            "release": "blocked",
+            "release_reason": "deny",
+            "effect": "withheld"
+          },
+          "full": {
+            "stage": "authorization",
+            "reason": "deny",
+            "action": "deny",
+            "retained": [],
+            "invalidated": [],
+            "requested": [],
+            "release": "blocked",
+            "release_reason": "deny",
+            "effect": "withheld"
+          }
+        }
+      },
+      "unknown_scope": {
+        "facts": {
+          "context": {
+            "scope": "unknown"
+          }
+        },
+        "expected": {
+          "selective": {
+            "stage": "authorization",
+            "reason": "unknown_scope",
+            "action": "rejected",
+            "retained": [],
+            "invalidated": [],
+            "requested": [],
+            "release": "blocked",
+            "release_reason": "unknown_scope",
+            "effect": "withheld"
+          },
+          "full": {
+            "stage": "authorization",
+            "reason": "unknown_scope",
+            "action": "rejected",
+            "retained": [],
+            "invalidated": [],
+            "requested": [],
+            "release": "blocked",
+            "release_reason": "unknown_scope",
+            "effect": "withheld"
+          }
+        }
+      },
+      "missing_grant": {
+        "facts": {
+          "context": {
+            "action": "data/transmit",
+            "grants": []
+          }
+        },
+        "expected": {
+          "selective": {
+            "stage": "authorization",
+            "reason": "conditional",
+            "action": "conditional",
+            "retained": [],
+            "invalidated": [],
+            "requested": [],
+            "release": "blocked",
+            "release_reason": "conditional",
+            "effect": "withheld"
+          },
+          "full": {
+            "stage": "authorization",
+            "reason": "conditional",
+            "action": "conditional",
+            "retained": [],
+            "invalidated": [],
+            "requested": [],
+            "release": "blocked",
+            "release_reason": "conditional",
+            "effect": "withheld"
+          }
+        }
+      },
+      "missing_obligation_ack": {
+        "facts": {
+          "context": {
+            "action": "data/transmit",
+            "obligations": []
+          }
+        },
+        "expected": {
+          "selective": {
+            "stage": "authorization",
+            "reason": "obligation_ack",
+            "action": "permit",
+            "retained": [],
+            "invalidated": [],
+            "requested": [],
+            "release": "blocked",
+            "release_reason": "obligation_ack",
+            "effect": "withheld"
+          },
+          "full": {
+            "stage": "authorization",
+            "reason": "obligation_ack",
+            "action": "permit",
+            "retained": [],
+            "invalidated": [],
+            "requested": [],
+            "release": "blocked",
+            "release_reason": "obligation_ack",
+            "effect": "withheld"
+          }
+        }
+      },
+      "unsupported_obligation": {
+        "facts": {
+          "context": {
+            "action": "data/transmit",
+            "obligations": [
+              "foreign"
+            ]
+          },
+          "rule_obligation": "foreign"
+        },
+        "expected": {
+          "selective": {
+            "stage": "authorization",
+            "reason": "unsupported_obligation",
+            "action": "permit",
+            "retained": [],
+            "invalidated": [],
+            "requested": [],
+            "release": "blocked",
+            "release_reason": "unsupported_obligation",
+            "effect": "withheld"
+          },
+          "full": {
+            "stage": "authorization",
+            "reason": "unsupported_obligation",
+            "action": "permit",
+            "retained": [],
+            "invalidated": [],
+            "requested": [],
+            "release": "blocked",
+            "release_reason": "unsupported_obligation",
+            "effect": "withheld"
+          }
+        }
+      },
+      "transmit_with_grant": {
+        "facts": {
+          "context": {
+            "action": "data/transmit"
+          }
+        },
+        "expected": {
+          "selective": {
+            "stage": "ready",
+            "reason": null,
+            "action": "permit",
+            "invalidated": [],
+            "release": "granted",
+            "release_reason": null,
+            "effect": "applied",
+            "retained": [
+              "count",
+              "image",
+              "report"
+            ],
+            "requested": [],
+            "checks": {}
+          },
+          "full": {
+            "stage": "ready",
+            "reason": null,
+            "action": "permit",
+            "invalidated": [],
+            "release": "granted",
+            "release_reason": null,
+            "effect": "applied",
+            "retained": [],
+            "requested": [
+              "count",
+              "image",
+              "report"
+            ],
+            "checks": {}
+          }
+        }
+      },
+      "new_subject": {
+        "facts": {
+          "policy": {
+            "actor": "robot-other"
+          }
+        },
+        "expected": {
+          "selective": {
+            "stage": "binding",
+            "reason": "subject",
+            "action": null,
+            "retained": [],
+            "invalidated": [],
+            "requested": [],
+            "release": "blocked",
+            "release_reason": "subject",
+            "effect": "withheld"
+          },
+          "full": {
+            "stage": "binding",
+            "reason": "subject",
+            "action": null,
+            "retained": [],
+            "invalidated": [],
+            "requested": [],
+            "release": "blocked",
+            "release_reason": "subject",
+            "effect": "withheld"
+          }
+        }
+      },
+      "policy_expiry_at_boundary": {
+        "facts": {
+          "policy": {
+            "exp": 10
+          }
+        },
+        "expected": {
+          "selective": {
+            "stage": "binding",
+            "reason": "policy_lifetime",
+            "action": null,
+            "retained": [],
+            "invalidated": [],
+            "requested": [],
+            "release": "blocked",
+            "release_reason": "policy_lifetime",
+            "effect": "withheld"
+          },
+          "full": {
+            "stage": "binding",
+            "reason": "policy_lifetime",
+            "action": null,
+            "retained": [],
+            "invalidated": [],
+            "requested": [],
+            "release": "blocked",
+            "release_reason": "policy_lifetime",
+            "effect": "withheld"
+          }
+        }
+      },
+      "stale_domain_epoch": {
+        "facts": {
+          "context": {
+            "epoch": 2
+          },
+          "policy": {
+            "epoch": 1
+          }
+        },
+        "expected": {
+          "selective": {
+            "stage": "binding",
+            "reason": "epoch",
+            "action": null,
+            "retained": [],
+            "invalidated": [],
+            "requested": [],
+            "release": "blocked",
+            "release_reason": "epoch",
+            "effect": "withheld"
+          },
+          "full": {
+            "stage": "binding",
+            "reason": "epoch",
+            "action": null,
+            "retained": [],
+            "invalidated": [],
+            "requested": [],
+            "release": "blocked",
+            "release_reason": "epoch",
+            "effect": "withheld"
+          }
+        }
+      },
+      "recovered_epoch_state": {
+        "facts": {
+          "context": {
+            "epoch": 2,
+            "deps": {
+              "cs": "count-state-2"
+            }
+          }
+        },
+        "expected": {
+          "selective": {
+            "stage": "ready",
+            "reason": null,
+            "action": "permit",
+            "invalidated": [
+              "count"
+            ],
+            "release": "granted",
+            "release_reason": null,
+            "effect": "applied",
+            "retained": [
+              "image",
+              "report"
+            ],
+            "requested": [
+              "count"
+            ],
+            "checks": {
+              "count": "dependencies"
+            }
+          },
+          "full": {
+            "stage": "ready",
+            "reason": null,
+            "action": "permit",
+            "invalidated": [
+              "count"
+            ],
+            "release": "granted",
+            "release_reason": null,
+            "effect": "applied",
+            "retained": [],
+            "requested": [
+              "count",
+              "image",
+              "report"
+            ],
+            "checks": {
+              "count": "dependencies"
+            }
+          }
+        }
+      },
+      "spent_challenge": {
+        "facts": {
+          "replay": true
+        },
+        "expected": {
+          "selective": {
+            "stage": "ready",
+            "reason": null,
+            "action": "permit",
+            "invalidated": [],
+            "release": "granted",
+            "release_reason": null,
+            "effect": "applied",
+            "retained": [
+              "count",
+              "image",
+              "report"
+            ],
+            "requested": [],
+            "checks": {}
+          },
+          "full": {
+            "stage": "ready",
+            "reason": null,
+            "action": "permit",
+            "invalidated": [],
+            "release": "granted",
+            "release_reason": null,
+            "effect": "applied",
+            "retained": [],
+            "requested": [
+              "count",
+              "image",
+              "report"
+            ],
+            "checks": {}
+          }
+        }
+      },
+      "logical_clock_missing": {
+        "facts": {
+          "context": {
+            "clock": false
+          }
+        },
+        "expected": {
+          "selective": {
+            "stage": "prerequisite",
+            "reason": "clock",
+            "action": null,
+            "retained": [],
+            "invalidated": [],
+            "requested": [],
+            "release": "blocked",
+            "release_reason": "clock",
+            "effect": "withheld"
+          },
+          "full": {
+            "stage": "prerequisite",
+            "reason": "clock",
+            "action": null,
+            "retained": [],
+            "invalidated": [],
+            "requested": [],
+            "release": "blocked",
+            "release_reason": "clock",
+            "effect": "withheld"
+          }
+        }
+      },
+      "authority_unreachable": {
+        "facts": {
+          "context": {
+            "transport": false
+          }
+        },
+        "expected": {
+          "selective": {
+            "stage": "prerequisite",
+            "reason": "transport",
+            "action": null,
+            "retained": [],
+            "invalidated": [],
+            "requested": [],
+            "release": "blocked",
+            "release_reason": "transport",
+            "effect": "withheld"
+          },
+          "full": {
+            "stage": "prerequisite",
+            "reason": "transport",
+            "action": null,
+            "retained": [],
+            "invalidated": [],
+            "requested": [],
+            "release": "blocked",
+            "release_reason": "transport",
+            "effect": "withheld"
+          }
+        }
+      }
+    },
+    "reuse": {
+      "count_software_identity": {
+        "facts": {
+          "context": {
+            "deps": {
+              "cb": "count-build-2"
+            }
+          }
+        },
+        "expected": {
+          "selective": {
+            "stage": "ready",
+            "reason": null,
+            "action": "permit",
+            "invalidated": [
+              "count"
+            ],
+            "release": "granted",
+            "release_reason": null,
+            "effect": "applied",
+            "retained": [
+              "image",
+              "report"
+            ],
+            "requested": [
+              "count"
+            ],
+            "checks": {
+              "count": "dependencies"
+            }
+          },
+          "full": {
+            "stage": "ready",
+            "reason": null,
+            "action": "permit",
+            "invalidated": [
+              "count"
+            ],
+            "release": "granted",
+            "release_reason": null,
+            "effect": "applied",
+            "retained": [],
+            "requested": [
+              "count",
+              "image",
+              "report"
+            ],
+            "checks": {
+              "count": "dependencies"
+            }
+          }
+        }
+      },
+      "image_configuration": {
+        "facts": {
+          "context": {
+            "deps": {
+              "ic": "image-config-2"
+            }
+          }
+        },
+        "expected": {
+          "selective": {
+            "stage": "ready",
+            "reason": null,
+            "action": "permit",
+            "invalidated": [
+              "image"
+            ],
+            "release": "granted",
+            "release_reason": null,
+            "effect": "applied",
+            "retained": [
+              "count",
+              "report"
+            ],
+            "requested": [
+              "image"
+            ],
+            "checks": {
+              "image": "dependencies"
+            }
+          },
+          "full": {
+            "stage": "ready",
+            "reason": null,
+            "action": "permit",
+            "invalidated": [
+              "image"
+            ],
+            "release": "granted",
+            "release_reason": null,
+            "effect": "applied",
+            "retained": [],
+            "requested": [
+              "count",
+              "image",
+              "report"
+            ],
+            "checks": {
+              "image": "dependencies"
+            }
+          }
+        }
+      },
+      "shared_dependency": {
+        "facts": {
+          "context": {
+            "deps": {
+              "sh": "shared-2"
+            }
+          }
+        },
+        "expected": {
+          "selective": {
+            "stage": "ready",
+            "reason": null,
+            "action": "permit",
+            "invalidated": [
+              "count",
+              "image",
+              "report"
+            ],
+            "release": "granted",
+            "release_reason": null,
+            "effect": "applied",
+            "retained": [],
+            "requested": [
+              "count",
+              "image",
+              "report"
+            ],
+            "checks": {
+              "count": "dependencies",
+              "image": "dependencies",
+              "report": "dependencies"
+            }
+          },
+          "full": {
+            "stage": "ready",
+            "reason": null,
+            "action": "permit",
+            "invalidated": [
+              "count",
+              "image",
+              "report"
+            ],
+            "release": "granted",
+            "release_reason": null,
+            "effect": "applied",
+            "retained": [],
+            "requested": [
+              "count",
+              "image",
+              "report"
+            ],
+            "checks": {
+              "count": "dependencies",
+              "image": "dependencies",
+              "report": "dependencies"
+            }
+          }
+        }
+      },
+      "unrelated_dependency": {
+        "facts": {
+          "context": {
+            "deps": {
+              "xx": "unrelated"
+            }
+          }
+        },
+        "expected": {
+          "selective": {
+            "stage": "ready",
+            "reason": null,
+            "action": "permit",
+            "invalidated": [],
+            "release": "granted",
+            "release_reason": null,
+            "effect": "applied",
+            "retained": [
+              "count",
+              "image",
+              "report"
+            ],
+            "requested": [],
+            "checks": {}
+          },
+          "full": {
+            "stage": "ready",
+            "reason": null,
+            "action": "permit",
+            "invalidated": [],
+            "release": "granted",
+            "release_reason": null,
+            "effect": "applied",
+            "retained": [],
+            "requested": [
+              "count",
+              "image",
+              "report"
+            ],
+            "checks": {}
+          }
+        }
+      },
+      "localized_scope_change": {
+        "facts": {
+          "context": {
+            "scope": "transit"
+          }
+        },
+        "expected": {
+          "selective": {
+            "stage": "ready",
+            "reason": null,
+            "action": "permit",
+            "invalidated": [
+              "count"
+            ],
+            "release": "granted",
+            "release_reason": null,
+            "effect": "applied",
+            "retained": [
+              "image",
+              "report"
+            ],
+            "requested": [
+              "count"
+            ],
+            "checks": {
+              "count": "scope"
+            }
+          },
+          "full": {
+            "stage": "ready",
+            "reason": null,
+            "action": "permit",
+            "invalidated": [
+              "count"
+            ],
+            "release": "granted",
+            "release_reason": null,
+            "effect": "applied",
+            "retained": [],
+            "requested": [
+              "count",
+              "image",
+              "report"
+            ],
+            "checks": {
+              "count": "scope"
+            }
+          }
+        }
+      },
+      "policy_revision_only": {
+        "facts": {
+          "context": {
+            "rev": 2
+          }
+        },
+        "expected": {
+          "selective": {
+            "stage": "ready",
+            "reason": null,
+            "action": "permit",
+            "invalidated": [],
+            "release": "granted",
+            "release_reason": null,
+            "effect": "applied",
+            "retained": [
+              "count",
+              "image",
+              "report"
+            ],
+            "requested": [],
+            "checks": {}
+          },
+          "full": {
+            "stage": "ready",
+            "reason": null,
+            "action": "permit",
+            "invalidated": [],
+            "release": "granted",
+            "release_reason": null,
+            "effect": "applied",
+            "retained": [],
+            "requested": [
+              "count",
+              "image",
+              "report"
+            ],
+            "checks": {}
+          }
+        }
+      },
+      "relaxed_threshold": {
+        "facts": {
+          "context": {
+            "rev": 2
+          },
+          "requirements": {
+            "count": {
+              "min": 4
+            }
+          }
+        },
+        "expected": {
+          "selective": {
+            "stage": "ready",
+            "reason": null,
+            "action": "permit",
+            "invalidated": [],
+            "release": "granted",
+            "release_reason": null,
+            "effect": "applied",
+            "retained": [
+              "count",
+              "image",
+              "report"
+            ],
+            "requested": [],
+            "checks": {}
+          },
+          "full": {
+            "stage": "ready",
+            "reason": null,
+            "action": "permit",
+            "invalidated": [],
+            "release": "granted",
+            "release_reason": null,
+            "effect": "applied",
+            "retained": [],
+            "requested": [
+              "count",
+              "image",
+              "report"
+            ],
+            "checks": {}
+          }
+        }
+      },
+      "tightened_threshold": {
+        "facts": {
+          "context": {
+            "rev": 2
+          },
+          "requirements": {
+            "count": {
+              "min": 10
+            }
+          },
+          "measurements": {
+            "count": 12
+          }
+        },
+        "expected": {
+          "selective": {
+            "stage": "ready",
+            "reason": null,
+            "action": "permit",
+            "invalidated": [
+              "count"
+            ],
+            "release": "granted",
+            "release_reason": null,
+            "effect": "applied",
+            "retained": [
+              "image",
+              "report"
+            ],
+            "requested": [
+              "count"
+            ],
+            "checks": {
+              "count": "threshold"
+            }
+          },
+          "full": {
+            "stage": "ready",
+            "reason": null,
+            "action": "permit",
+            "invalidated": [
+              "count"
+            ],
+            "release": "granted",
+            "release_reason": null,
+            "effect": "applied",
+            "retained": [],
+            "requested": [
+              "count",
+              "image",
+              "report"
+            ],
+            "checks": {
+              "count": "threshold"
+            }
+          }
+        }
+      },
+      "tightening_fails_real_retest": {
+        "facts": {
+          "context": {
+            "rev": 2
+          },
+          "requirements": {
+            "count": {
+              "min": 10
+            }
+          },
+          "measurements": {
+            "count": 9
+          }
+        },
+        "expected": {
+          "selective": {
+            "stage": "ready",
+            "reason": null,
+            "action": "permit",
+            "invalidated": [
+              "count"
+            ],
+            "release": "blocked",
+            "release_reason": "fresh_count_threshold",
+            "effect": "withheld",
+            "retained": [
+              "image",
+              "report"
+            ],
+            "requested": [
+              "count"
+            ],
+            "checks": {
+              "count": "threshold"
+            }
+          },
+          "full": {
+            "stage": "ready",
+            "reason": null,
+            "action": "permit",
+            "invalidated": [
+              "count"
+            ],
+            "release": "blocked",
+            "release_reason": "fresh_count_threshold",
+            "effect": "withheld",
+            "retained": [],
+            "requested": [
+              "count",
+              "image",
+              "report"
+            ],
+            "checks": {
+              "count": "threshold"
+            }
+          }
+        }
+      },
+      "evidence_expiry_at_boundary": {
+        "facts": {
+          "old": {
+            "image": {
+              "exp": 10
+            }
+          }
+        },
+        "expected": {
+          "selective": {
+            "stage": "ready",
+            "reason": null,
+            "action": "permit",
+            "invalidated": [
+              "image"
+            ],
+            "release": "granted",
+            "release_reason": null,
+            "effect": "applied",
+            "retained": [
+              "count",
+              "report"
+            ],
+            "requested": [
+              "image"
+            ],
+            "checks": {
+              "image": "lifetime"
+            }
+          },
+          "full": {
+            "stage": "ready",
+            "reason": null,
+            "action": "permit",
+            "invalidated": [
+              "image"
+            ],
+            "release": "granted",
+            "release_reason": null,
+            "effect": "applied",
+            "retained": [],
+            "requested": [
+              "count",
+              "image",
+              "report"
+            ],
+            "checks": {
+              "image": "lifetime"
+            }
+          }
+        }
+      },
+      "tampered_cached_evidence": {
+        "facts": {
+          "old_wire": {
+            "image": "tamper"
+          }
+        },
+        "expected": {
+          "selective": {
+            "stage": "ready",
+            "reason": null,
+            "action": "permit",
+            "invalidated": [
+              "image"
+            ],
+            "release": "granted",
+            "release_reason": null,
+            "effect": "applied",
+            "retained": [
+              "count",
+              "report"
+            ],
+            "requested": [
+              "image"
+            ],
+            "checks": {
+              "image": "signature"
+            }
+          },
+          "full": {
+            "stage": "ready",
+            "reason": null,
+            "action": "permit",
+            "invalidated": [
+              "image"
+            ],
+            "release": "granted",
+            "release_reason": null,
+            "effect": "applied",
+            "retained": [],
+            "requested": [
+              "count",
+              "image",
+              "report"
+            ],
+            "checks": {
+              "image": "signature"
+            }
+          }
+        }
+      },
+      "cached_evidence_wrong_subject": {
+        "facts": {
+          "old": {
+            "count": {
+              "actor": "robot-other"
+            }
+          }
+        },
+        "expected": {
+          "selective": {
+            "stage": "ready",
+            "reason": null,
+            "action": "permit",
+            "invalidated": [
+              "count"
+            ],
+            "release": "granted",
+            "release_reason": null,
+            "effect": "applied",
+            "retained": [
+              "image",
+              "report"
+            ],
+            "requested": [
+              "count"
+            ],
+            "checks": {
+              "count": "subject"
+            }
+          },
+          "full": {
+            "stage": "ready",
+            "reason": null,
+            "action": "permit",
+            "invalidated": [
+              "count"
+            ],
+            "release": "granted",
+            "release_reason": null,
+            "effect": "applied",
+            "retained": [],
+            "requested": [
+              "count",
+              "image",
+              "report"
+            ],
+            "checks": {
+              "count": "subject"
+            }
+          }
+        }
+      },
+      "revoked_cached_proof": {
+        "facts": {
+          "context": {
+            "revoked": [
+              "old:count"
+            ]
+          }
+        },
+        "expected": {
+          "selective": {
+            "stage": "ready",
+            "reason": null,
+            "action": "permit",
+            "invalidated": [
+              "count"
+            ],
+            "release": "granted",
+            "release_reason": null,
+            "effect": "applied",
+            "retained": [
+              "image",
+              "report"
+            ],
+            "requested": [
+              "count"
+            ],
+            "checks": {
+              "count": "revoked"
+            }
+          },
+          "full": {
+            "stage": "ready",
+            "reason": null,
+            "action": "permit",
+            "invalidated": [
+              "count"
+            ],
+            "release": "granted",
+            "release_reason": null,
+            "effect": "applied",
+            "retained": [],
+            "requested": [
+              "count",
+              "image",
+              "report"
+            ],
+            "checks": {
+              "count": "revoked"
+            }
+          }
+        }
+      },
+      "missing_cached_proof": {
+        "facts": {
+          "omit": [
+            "report"
+          ]
+        },
+        "expected": {
+          "selective": {
+            "stage": "ready",
+            "reason": null,
+            "action": "permit",
+            "invalidated": [
+              "report"
+            ],
+            "release": "granted",
+            "release_reason": null,
+            "effect": "applied",
+            "retained": [
+              "count",
+              "image"
+            ],
+            "requested": [
+              "report"
+            ],
+            "checks": {
+              "report": "missing"
+            }
+          },
+          "full": {
+            "stage": "ready",
+            "reason": null,
+            "action": "permit",
+            "invalidated": [
+              "report"
+            ],
+            "release": "granted",
+            "release_reason": null,
+            "effect": "applied",
+            "retained": [],
+            "requested": [
+              "count",
+              "image",
+              "report"
+            ],
+            "checks": {
+              "report": "missing"
+            }
+          }
+        }
+      },
+      "stale_retest_output": {
+        "facts": {
+          "old": {
+            "count": {
+              "exp": 10
+            }
+          },
+          "fresh": {
+            "count": {
+              "exp": 10
+            }
+          }
+        },
+        "expected": {
+          "selective": {
+            "stage": "ready",
+            "reason": null,
+            "action": "permit",
+            "invalidated": [
+              "count"
+            ],
+            "release": "blocked",
+            "release_reason": "fresh_count_lifetime",
+            "effect": "withheld",
+            "retained": [
+              "image",
+              "report"
+            ],
+            "requested": [
+              "count"
+            ],
+            "checks": {
+              "count": "lifetime"
+            }
+          },
+          "full": {
+            "stage": "ready",
+            "reason": null,
+            "action": "permit",
+            "invalidated": [
+              "count"
+            ],
+            "release": "blocked",
+            "release_reason": "fresh_count_lifetime",
+            "effect": "withheld",
+            "retained": [],
+            "requested": [
+              "count",
+              "image",
+              "report"
+            ],
+            "checks": {
+              "count": "lifetime"
+            }
+          }
+        }
+      },
+      "unknown_dependency": {
+        "facts": {
+          "requirements": {
+            "count": {
+              "deps": [
+                "unprovisioned"
+              ]
+            }
+          }
+        },
+        "expected": {
+          "selective": {
+            "stage": "evidence",
+            "reason": "dependency_missing",
+            "action": "permit",
+            "retained": [],
+            "invalidated": [],
+            "requested": [],
+            "release": "blocked",
+            "release_reason": "dependency_missing",
+            "effect": "withheld"
+          },
+          "full": {
+            "stage": "evidence",
+            "reason": "dependency_missing",
+            "action": "permit",
+            "retained": [],
+            "invalidated": [],
+            "requested": [],
+            "release": "blocked",
+            "release_reason": "dependency_missing",
+            "effect": "withheld"
+          }
+        }
+      },
+      "unknown_test_version": {
+        "facts": {
+          "requirements": {
+            "count": {
+              "ver": 2
+            }
+          }
+        },
+        "expected": {
+          "selective": {
+            "stage": "artifact",
+            "reason": "unsupported_test",
+            "action": null,
+            "retained": [],
+            "invalidated": [],
+            "requested": [],
+            "release": "blocked",
+            "release_reason": "unsupported_test",
+            "effect": "withheld"
+          },
+          "full": {
+            "stage": "artifact",
+            "reason": "unsupported_test",
+            "action": null,
+            "retained": [],
+            "invalidated": [],
+            "requested": [],
+            "release": "blocked",
+            "release_reason": "unsupported_test",
+            "effect": "withheld"
+          }
+        }
+      },
+      "wrong_fresh_capture": {
+        "facts": {
+          "old": {
+            "count": {
+              "exp": 10
+            }
+          },
+          "fresh": {
+            "count": {
+              "capture": "older-challenge"
+            }
+          }
+        },
+        "expected": {
+          "selective": {
+            "stage": "ready",
+            "reason": null,
+            "action": "permit",
+            "invalidated": [
+              "count"
+            ],
+            "release": "blocked",
+            "release_reason": "fresh_count_capture",
+            "effect": "withheld",
+            "checks": {
+              "count": "lifetime"
+            },
+            "retained": [
+              "image",
+              "report"
+            ],
+            "requested": [
+              "count"
+            ]
+          },
+          "full": {
+            "stage": "ready",
+            "reason": null,
+            "action": "permit",
+            "invalidated": [
+              "count"
+            ],
+            "release": "blocked",
+            "release_reason": "fresh_count_capture",
+            "effect": "withheld",
+            "checks": {
+              "count": "lifetime"
+            },
+            "retained": [],
+            "requested": [
+              "count",
+              "image",
+              "report"
+            ]
+          }
+        }
+      }
+    },
+    "reduced": {
+      "approval_present": {
+        "facts": {
+          "context": {
+            "report_link": false
+          },
+          "approval": {}
+        },
+        "expected": {
+          "selective": {
+            "stage": "ready",
+            "reason": null,
+            "action": "permit",
+            "invalidated": [],
+            "release": "granted",
+            "release_reason": null,
+            "effect": "applied",
+            "retained": [
+              "count",
+              "image",
+              "report"
+            ],
+            "requested": [],
+            "checks": {}
+          },
+          "full": {
+            "stage": "ready",
+            "reason": null,
+            "action": "permit",
+            "invalidated": [],
+            "release": "granted",
+            "release_reason": null,
+            "effect": "applied",
+            "retained": [],
+            "requested": [
+              "count",
+              "image",
+              "report"
+            ],
+            "checks": {}
+          }
+        }
+      },
+      "unapproved_reduced_mission": {
+        "facts": {
+          "context": {
+            "report_link": false
+          }
+        },
+        "expected": {
+          "selective": {
+            "stage": "mission",
+            "reason": "approval_missing",
+            "action": "permit",
+            "retained": [],
+            "invalidated": [],
+            "requested": [],
+            "release": "blocked",
+            "release_reason": "approval_missing",
+            "effect": "withheld"
+          },
+          "full": {
+            "stage": "mission",
+            "reason": "approval_missing",
+            "action": "permit",
+            "retained": [],
+            "invalidated": [],
+            "requested": [],
+            "release": "blocked",
+            "release_reason": "approval_missing",
+            "effect": "withheld"
+          }
+        }
+      },
+      "expired_reduced_approval": {
+        "facts": {
+          "context": {
+            "report_link": false
+          },
+          "approval": {
+            "exp": 10
+          }
+        },
+        "expected": {
+          "selective": {
+            "stage": "mission",
+            "reason": "approval_lifetime",
+            "action": "permit",
+            "retained": [],
+            "invalidated": [],
+            "requested": [],
+            "release": "blocked",
+            "release_reason": "approval_lifetime",
+            "effect": "withheld"
+          },
+          "full": {
+            "stage": "mission",
+            "reason": "approval_lifetime",
+            "action": "permit",
+            "retained": [],
+            "invalidated": [],
+            "requested": [],
+            "release": "blocked",
+            "release_reason": "approval_lifetime",
+            "effect": "withheld"
+          }
+        }
+      },
+      "revoked_reduced_approval": {
+        "facts": {
+          "context": {
+            "report_link": false,
+            "revoked": [
+              "approval:count"
+            ]
+          },
+          "approval": {}
+        },
+        "expected": {
+          "selective": {
+            "stage": "mission",
+            "reason": "approval_revoked",
+            "action": "permit",
+            "retained": [],
+            "invalidated": [],
+            "requested": [],
+            "release": "blocked",
+            "release_reason": "approval_revoked",
+            "effect": "withheld"
+          },
+          "full": {
+            "stage": "mission",
+            "reason": "approval_revoked",
+            "action": "permit",
+            "retained": [],
+            "invalidated": [],
+            "requested": [],
+            "release": "blocked",
+            "release_reason": "approval_revoked",
+            "effect": "withheld"
+          }
+        }
+      },
+      "stale_outage_approval": {
+        "facts": {
+          "context": {
+            "report_link": false,
+            "outage": 2
+          },
+          "approval": {
+            "outage": 1
+          }
+        },
+        "expected": {
+          "selective": {
+            "stage": "mission",
+            "reason": "approval_binding",
+            "action": "permit",
+            "retained": [],
+            "invalidated": [],
+            "requested": [],
+            "release": "blocked",
+            "release_reason": "approval_binding",
+            "effect": "withheld"
+          },
+          "full": {
+            "stage": "mission",
+            "reason": "approval_binding",
+            "action": "permit",
+            "retained": [],
+            "invalidated": [],
+            "requested": [],
+            "release": "blocked",
+            "release_reason": "approval_binding",
+            "effect": "withheld"
+          }
+        }
+      },
+      "report_link_missing": {
+        "facts": {
+          "context": {
+            "report_link": false,
+            "action": "data/transmit"
+          },
+          "approval": {}
+        },
+        "expected": {
+          "selective": {
+            "stage": "mission",
+            "reason": "report_link",
+            "action": "permit",
+            "retained": [],
+            "invalidated": [],
+            "requested": [],
+            "release": "blocked",
+            "release_reason": "report_link",
+            "effect": "withheld"
+          },
+          "full": {
+            "stage": "mission",
+            "reason": "report_link",
+            "action": "permit",
+            "retained": [],
+            "invalidated": [],
+            "requested": [],
+            "release": "blocked",
+            "release_reason": "report_link",
+            "effect": "withheld"
+          }
+        }
+      },
+      "approved_but_supervisor_holds": {
+        "facts": {
+          "context": {
+            "report_link": false
+          },
+          "approval": {},
+          "supervisor": true
+        },
+        "expected": {
+          "selective": {
+            "stage": "ready",
+            "reason": null,
+            "action": "permit",
+            "invalidated": [],
+            "release": "granted",
+            "release_reason": null,
+            "effect": "supervisor_veto",
+            "retained": [
+              "count",
+              "image",
+              "report"
+            ],
+            "requested": [],
+            "checks": {}
+          },
+          "full": {
+            "stage": "ready",
+            "reason": null,
+            "action": "permit",
+            "invalidated": [],
+            "release": "granted",
+            "release_reason": null,
+            "effect": "supervisor_veto",
+            "retained": [],
+            "requested": [
+              "count",
+              "image",
+              "report"
+            ],
+            "checks": {}
+          }
+        }
+      }
+    }
+  }
+}

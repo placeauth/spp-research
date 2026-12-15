@@ -1,0 +1,26 @@
+{
+  "js-approval": {
+    "public_hex": "c4b22bf91228369aba04712afe04ef17b9fc6ab3ed3f600d934dade92f337515",
+    "role": "approval"
+  },
+  "js-evidence": {
+    "public_hex": "68459c6f85e0a52cdb124c7098b95e39fba409e5225924e11dec2bbf4aacb046",
+    "role": "evidence"
+  },
+  "js-policy": {
+    "public_hex": "7ac752e3849e1fe08c7a2c6ce3c1ff6087a0d2b5342f76a3d6c945a392ad4094",
+    "role": "policy"
+  },
+  "py-approval": {
+    "public_hex": "f33b2e9117f77c4267c7f80c25965c6073be1234c1de49828b90ee63adddc339",
+    "role": "approval"
+  },
+  "py-evidence": {
+    "public_hex": "c5442fe2402c971e5ec2fbb2e654a1e1dd0d3e4bd411c08876290235a2ad40f9",
+    "role": "evidence"
+  },
+  "py-policy": {
+    "public_hex": "af9602a868e7fe9a08d33b6aacf1a07a3234944d4e91d0beb5b76fd771b7eca7",
+    "role": "policy"
+  }
+}
