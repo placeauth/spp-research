@@ -7,4 +7,4 @@
 - Let maintainers address conduct or scope issues and refer unresolved matters to a Foundation contact designated under effective Foundation authority. Record decisions with appropriate privacy.
 - Merging work records a research editorial decision. Normative changes require the Foundation's separate SPP change process and explicit governance approval. The group also refers any proposed funding, partnership, charter change or IP policy decision to the appropriate Foundation authority.
 
-These procedures take effect only under [ACTIVATION.md](ACTIVATION.md). A conflicted maintainer must not approve their own submission or a related-party transaction. No participant is required to assign IP to the Foundation or any company.
+These procedures are effective under [ACTIVATION.md](ACTIVATION.md). A conflicted maintainer must not approve their own submission or a related-party transaction. No participant is required to assign IP to the Foundation or any company.
