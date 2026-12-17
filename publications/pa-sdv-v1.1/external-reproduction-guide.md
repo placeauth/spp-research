@@ -1,6 +1,6 @@
 # PA-SDV — External reproduction guide
 
-PlaceAuth Foundation | v1.1 | Working-paper companion | 17 December 2026
+PlaceAuth Foundation | v1.1.1 | Working-paper companion | 17 December 2026
 
 ## Purpose
 
@@ -106,7 +106,7 @@ Inspect all reported differences, not just the command exit status. Check `resul
 - 306 original runs and 162 supplemental runs.
 - 102/102 original and 54/54 supplemental required runs per scope-aware arm; 1,359 and 537 required field checks respectively.
 - 156 paired SPP–manifest runs agreeing on selected outcomes and signed evidence.
-- Nine expected original-to-corrected C01 withholdings, no other compared outcome changes reported.
+- Nine expected original-to-corrected C01 withholdings (three arms, three repeats each); no other compared outcome changes reported.
 - Six targeted correction tests passing; original archive hashes unchanged.
 - Route preview does not grant execution, unavailable prerequisites withhold affected execution, and unapproved reduced missions withhold affected local counts. Valid approved controls and the independent veto behave as specified.
 
@@ -144,7 +144,7 @@ The runner can finish while recording measured discrepancies. Process completion
 | Full matrix tests per arm | 64 selective / 276 full |
 | Releases / effects per arm and mode | 80 / 76 |
 
-The localized retesting reduction is 132/192 = 68.75%. It is not a production performance claim. Report any unexpected acceptance, blocking, retained stale evidence, unnecessary invalidation or supervisor bypass even if aggregate totals match.
+The localized retesting reduction is 132/192 = 68.75% under the supplied dependency model; its completeness was not tested. It is not a production performance claim. Report any unexpected acceptance, blocking, retained stale evidence, unnecessary invalidation or supervisor bypass even if aggregate totals match.
 
 Original procedure: [PA-SDV-002A README](https://github.com/placeauth/spp-research/blob/41ecbdae5b33a81799c9ea3efe1e42c64a191575/initiatives/PA-SDV-002A/README.md). The contract and fixtures in the same directory are frozen inputs.
 
