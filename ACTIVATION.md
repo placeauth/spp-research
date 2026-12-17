@@ -1,6 +1,13 @@
 # Prospective contribution activation
 
-Status on a proposal branch: REVIEW ONLY. The policy takes effect only upon valid written Foundation Board approval of the exact candidate, delivery of the approval to the Foundation, and authorized publication on main. A draft PR is not approval. The corporate record custodian must retain the approval, effective date, actual current directors, authority and conflict disposition privately.
+## Publication record
+
+- Candidate published through [PR #4](https://github.com/placeauth/spp-research/pull/4): `be0170dde9872b6c6046966997981ac0ff379904`.
+- Publication on `main`: December 17, 2026, commit `7041ef73309ea63215a80f48b5882e789e434c8b`.
+- Effective activation: subject to confirmation of valid Board approval and delivery in the Foundation's permanent corporate records.
+- Original contribution acceptance: on hold until effective activation is confirmed and an authorized, uninvolved reviewer is designated.
+
+Publication alone does not establish effectiveness. The policy takes effect only upon valid written Foundation Board approval of the exact candidate, delivery of the approval to the Foundation, and authorized publication on main. A draft PR is not approval. The corporate record custodian must retain the approval, effective date, actual current directors, authority and conflict disposition privately.
 
 ## Boundary
 
