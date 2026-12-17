@@ -1,6 +1,6 @@
 # Prospective contribution record
 
-Complete after activation. Attach to the PR; do not include private rights documents or personal contact information.
+Complete for each proposed contribution under the effective contribution framework. Attach to the PR; do not include private rights documents or personal contact information.
 
 - Research issue / purpose:
 - Exact new paths and proposed revision:
