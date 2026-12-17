@@ -1,6 +1,6 @@
 # Participant register
 
-**No participants or research leads are appointed by this activation candidate.** Entries may be added after effective formation and explicit role/listing consent.
+**No participants or research leads are appointed by the activation action.** Entries may be added following explicit role/listing consent.
 
 Add a public entry only after the person explicitly agrees to participate and consents to the name, optional affiliation and role shown. Confirm role acceptance separately. An affiliation is for identification and does not imply an institutional commitment, endorsement or partnership.
 

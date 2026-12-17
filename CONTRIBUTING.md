@@ -1,8 +1,8 @@
 # Contribution guide
 
-**Before submitting:** verify that [ACTIVATION.md](ACTIVATION.md) has taken effect on main. Until then, join the [scoping discussion](https://github.com/placeauth/spp-research/issues/3) without submitting original material for incorporation.
+**Before submitting:** read the effective [ACTIVATION.md](ACTIVATION.md) record and join the [scoping discussion](https://github.com/placeauth/spp-research/issues/3). Original contributions cannot be accepted until an authorized, uninvolved reviewer is designated and all required checks are complete.
 
-## After activation
+## Contribution procedure
 
 1. Discuss a focused research question, artifact boundary and expected outcomes in an issue. Agree the proposed scope before implementation. Public links to independently maintained projects are welcome; they do not transfer ownership or authorize copying.
 2. Submit new, independently owned, self-contained technical artifacts or research prose/data as a PR. Do not modify or redistribute existing uncleared Foundation/founder/company material through this lane. Include a completed [contribution manifest](templates/CONTRIBUTION.md) with exact paths/version, provenance, rights, attribution and chosen license. Only use cleared synthetic inputs.
