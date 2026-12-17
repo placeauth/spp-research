@@ -1,6 +1,6 @@
 # SPP Research Working Group
 
-**Status: formation proposal for founder review.** Proposed home: `placeauth/spp-research`, under PlaceAuth Foundation, Inc.
+**Status:** prospective working-group activation candidate. Terms become effective only following valid Foundation approval and publication on `main` as specified in [ACTIVATION.md](ACTIVATION.md).
 
 The group would study independent implementation and practical use of the Spatial Policy Protocol (SPP). Participation is voluntary. Research questions, methods and findings should be reviewable across vendors and implementations.
 
@@ -8,4 +8,4 @@ Start with the [charter](CHARTER.md), [governance](GOVERNANCE.md), [contribution
 
 This repository is for experimental research. The published SPP 0.1 specification, schemas, evaluator, fixtures and releases remain the reference baseline and are outside this repository's change authority. Proposed extensions and observed implementation behavior carry no normative weight. Any standards proposal must go through the Foundation's separate SPP change process.
 
-Founder review is requested for the charter, governance model, proposed tracks and experiment, and publication readiness. Confirm applicable contribution and repository licensing terms before opening public submissions.
+Start at [mission scoping issue #3](https://github.com/placeauth/spp-research/issues/3). After activation, the [contribution guide](CONTRIBUTING.md) and [scoped licensing policy](LICENSING.md) govern newly cleared independent contributions. Existing research, documents, and rights remain outside the initial licensing scope.
