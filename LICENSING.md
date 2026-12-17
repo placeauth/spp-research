@@ -1,6 +1,6 @@
 # Scoped prospective research licensing
 
-Effective only under [ACTIVATION.md](ACTIVATION.md). This policy establishes eligible license categories for new contributions; it is not a blanket repository license.
+Effective under [ACTIVATION.md](ACTIVATION.md). This policy establishes eligible license categories for new contributions; it is not a blanket repository license.
 
 - New independently owned technical artifacts (source, schemas, executable fixtures and adapters): Apache-2.0, https://www.apache.org/licenses/LICENSE-2.0.txt.
 - New independently owned research prose and cleared synthetic data: CC-BY-4.0, https://creativecommons.org/licenses/by/4.0/legalcode.
