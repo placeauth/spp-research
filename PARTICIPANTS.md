@@ -6,6 +6,6 @@ Add a public entry only after the person explicitly agrees to participate and co
 
 | Name | Optional affiliation | Agreed role or track | Confirmation date |
 | --- | --- | --- | --- |
-| | | | |
+| Noah Ellis | Independent Software Developer | Independent Technical Reviewer | December 19, 2026 |
 
 Record removals or listing corrections at the participant's request. Keep invitations and prospective contacts outside this public register.
